@@ -20,6 +20,8 @@ const BASE = {
   itemDir: 'col', itemH: 'l', itemV: 't', headW: 230,
   bodyDir: 'row', bodyH: 'l', bodyV: 't', listDir: 'col', listH: 'l', listV: 't',
 };
+// 지금 쓰는 모양. '처음 모양으로'를 누르면 여기로 돌아온다 (BASE는 스타일 파일의 원래 값이라 바꾸지 않는다)
+const START = { ...BASE, name: 16, metaDir: 'half', metaH: 'r', metaV: 't' };
 const PRESET = {
   '기본': {},
   '촘촘하게': { gapProj: 52, gapSkill: 22, gapRow: 3, lh: 1.6, body: 14.5, title: 19, result: 15, skill: 15.5, barH: 11 },
@@ -42,7 +44,7 @@ const GROUPS = [
   { id: 'doc', t: '문서 제목·대항목·간트차트', f: [pick('docH', '문서 제목', HA), pick('headH', '대항목', HA), pick('ganttH', '간트 프로젝트명', HA)] },
   { id: 'all', t: '전체 배치', f: [range('w', '전체 폭', 760, 1280, 20), range('gapProj', '프로젝트 사이', 24, 160, 4), pick('rule', '사이 구분선', { off: '없음', on: '가는 선' })], order: true },
   { id: 'title', t: '프로젝트명과 기간', f: [range('title', '글자 크기', 15, 30, .5), pick('titleW', '굵기', { bold: '굵게', normal: '보통' }), pick('date', '기간 배치', { below: '세로로', right: '가로로' }), ...align('title', (s) => s.date === 'right', false)] },
-  { id: 'meta', t: '과제·기술·역할', f: [pick('tag', '과제·기술', { box: '상자', line: '한 줄', off: '숨기기' }), pick('role', '역할', ON), ...align('meta')] },
+  { id: 'meta', t: '과제·기술·역할', f: [pick('tag', '과제·기술', { box: '상자', line: '한 줄', off: '숨기기' }), pick('role', '역할', ON), pick('metaDir', '배치', { half: '반반', row: '가로로', col: '세로로' }), ...align('meta', (s) => s.metaDir !== 'col', false)] },
   { id: 'result', t: '성과 문구', f: [range('result', '글자 크기', 14, 28, .5), pick('resultW', '굵기', { normal: '보통', bold: '굵게' }), pick('resultStyle', '모양', { bar: '왼쪽 선', plain: '글자만', under: '밑줄', fill: '바탕색' }), ...align('res')] },
   { id: 'chart', t: '그래프와 수치', f: [pick('chart', '표시', ON), pick('cols', '배치', { 1: '세로로', 2: '가로로' }), range('barH', '막대 두께', 6, 26, 1), pick('before', '이전 막대', { light: '연한 색', hatch: '빗금', line: '테두리만' }), ...align('chart', (s) => s.cols === '2', false)] },
   { id: 'skill', t: '항목 제목', f: [range('skill', '글자 크기', 13, 24, .5), pick('mark', '앞 기호', { none: '없음', '#': '#', '*': '*', '›': '›', '■': '■' }), range('gapSkill', '항목 사이', 10, 80, 2), ...align('item'), { ...range('headW', '제목 칸 폭', 120, 380, 10), need: (s) => s.itemDir === 'row' || s.resDir === 'row' }] },
@@ -77,7 +79,23 @@ function alignCss(s, p, t, add) {
   }
   if (s.date === 'right') { const free = s.title * 1.55 - 21; q('>header .meta dd:nth-of-type(2)', `top:${Math.round(s.titleV === 't' ? 0 : s.titleV === 'b' ? free : free / 2)}px`); }
   // 과제·기술·역할
-  if (on('metaDir', 'metaH', 'metaV')) {
+  if (s.metaDir === 'half') {
+    // 왼쪽 절반은 역할, 오른쪽 절반은 과제·기술
+    if (s.metaH === 'r') {
+      // 상자가 절반을 넘쳐 다음 줄로 내려가도 오른쪽에 붙는다
+      q('>header .meta', `justify-content:flex-end;align-items:${V[s.metaV]}`);
+      q('>header .meta dd:nth-of-type(3)', 'order:1;width:auto;flex:0 0 calc(50% - 16px)');
+      q('>header .meta dd:nth-of-type(1)', 'order:2;margin-left:auto');
+      q('>header .meta dd:nth-of-type(4)', 'order:3');
+    } else {
+      const side = s.metaH === 'c' ? 'center' : 'start';
+      q('>header .meta', `display:grid;grid-template-columns:1fr 1fr;gap:6px 32px;align-items:${V[s.metaV]}`);
+      q('>header .meta dd:nth-of-type(3)', 'grid-area:2/1/span 2;width:auto');
+      q('>header .meta dd:nth-of-type(1)', `grid-area:2/2;justify-self:${side}`);
+      q('>header .meta dd:nth-of-type(4)', `grid-area:3/2;justify-self:${side}`);
+      if (s.date === 'below') q('>header .meta dd:nth-of-type(2)', 'grid-area:1/1/auto/span 2');
+    }
+  } else if (on('metaDir', 'metaH', 'metaV')) {
     add('>header .meta', s.metaDir === 'row' ? `justify-content:${J[s.metaH]};align-items:${V[s.metaV]}` : `flex-direction:column;flex-wrap:nowrap;align-items:${J[s.metaH]}`);
     add('>header .meta dd:nth-of-type(3)', `text-align:${T[s.metaH]}`);
     if (s.metaDir === 'col' && s.tag === 'line') add('>header .meta dd:nth-of-type(4)::before', 'content:none');
@@ -207,7 +225,7 @@ function paint() {
   }
   drawOrder();
   $('#undo').disabled = !past.length;
-  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
+  try { localStorage.setItem(KEY, JSON.stringify({ base: saved, state })); } catch {}
 }
 // 슬라이더를 끄는 동안의 변화는 되돌리기 한 번으로 묶는다
 let lastKey = '', lastAt = 0;
@@ -356,7 +374,7 @@ $('#save').onclick = async () => {
   }
 };
 $('#undo').onclick = () => { state = past.pop(); lastKey = ''; paint(); };
-$('#reset').onclick = () => set({ ...BASE });
+$('#reset').onclick = () => set({ ...START });
 $('#jump').onchange = (e) => (frame.getElementById(e.target.value) || frame.body).scrollIntoView({ behavior: 'smooth' });
 $('#edit').onchange = (e) => setEdit(e.target.checked);
 for (const b of document.querySelectorAll('#view button')) b.onclick = () => { width = +b.dataset.w; for (const x of document.querySelectorAll('#view button')) x.setAttribute('aria-pressed', String(x === b)); fit(); };
@@ -370,7 +388,11 @@ buildPanel(); paint(); fit();
   const read = (t) => { try { return { ...BASE, ...JSON.parse(t) }; } catch { return null; } };
   let file = null;
   try { const m = (await (await fetch(CSS, { cache: 'no-store' })).text()).match(/\/\*studio:(.*?)\*\//); file = m && read(m[1]); } catch {}
-  state = file || { ...BASE }; saved = JSON.stringify(state);
-  if (draft && JSON.stringify({ ...BASE, ...draft }) !== saved) { past.push(state); state = { ...BASE, ...draft }; say('저장하지 않은 지난 설정을 불러왔습니다. 되돌리기를 누르면 저장된 모양으로 돌아갑니다.'); }
+  state = file || { ...START }; saved = JSON.stringify(state);
+  // 저장하지 않은 설정이 있으면 불러오되, 그사이 파일에서 바뀐 값은 파일을 따른다
+  const old = draft?.state ? { base: draft.base ? { ...BASE, ...JSON.parse(draft.base) } : BASE, state: { ...BASE, ...draft.state } } : { base: BASE, state: { ...BASE, ...draft } };
+  const mine = { ...state };
+  for (const k of Object.keys(BASE)) if (JSON.stringify(old.state[k]) !== JSON.stringify(old.base[k])) mine[k] = old.state[k];
+  if (JSON.stringify(mine) !== saved) { past.push(state); state = mine; say('저장하지 않은 지난 설정을 불러왔습니다. 되돌리기를 누르면 저장된 모양으로 돌아갑니다.'); }
   paint();
 })();
