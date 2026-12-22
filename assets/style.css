@@ -197,12 +197,29 @@ h2::before{content:"* ";color:var(--ink)}
 .case+.case{margin-top:56px}
 @media print{.more{margin-top:2.5mm}.case+.case{margin-top:6mm}.meta dd+dt+dd{margin-top:.5mm}.meta dd::before{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 
-/* 목차: 대항목으로 바로 이동 */
-.toc{margin-top:26px;display:grid;grid-template-columns:auto 1fr;gap:6px 28px;align-items:baseline}
-.toc p{font-size:13.5px;color:var(--mute)}
-.toc ol{list-style:none;display:flex;flex-wrap:wrap;gap:4px 30px}
-.toc a{text-decoration:none;color:var(--ink)}
-.toc a::before{content:"* "}
-.toc a:hover{text-decoration:underline}
-@media (max-width:760px){.toc{grid-template-columns:1fr}.toc ol{display:grid}.toc a{display:block;padding:4px 0}}
-@media print{.toc{margin-top:4mm}.toc p{font-size:8.3pt}}
+/* 목차: 왼쪽 여백에 세로로 두고, 스크롤해도 따라온다. 여백이 없는 좁은 화면에서는 종이 위쪽에 둔다 */
+.toc{position:absolute;top:0;bottom:0;right:calc(100% + 20px);width:min(200px,calc((100vw - 920px)/2 - 36px));font-size:13.5px;line-height:1.5;text-shadow:none}
+.toc .in{position:sticky;top:56px;padding-top:56px}
+.toc p{color:var(--mute);margin-bottom:12px}
+.toc ol{list-style:none;display:grid;gap:12px}
+.toc a{display:block;position:relative;padding-left:1.2em;text-decoration:none;color:#666}
+.toc a::before{content:"*";position:absolute;left:0}
+.toc a:hover{color:var(--ink);text-decoration:underline}
+.toc a[aria-current]{color:var(--ink);font-weight:700}
+@media (max-width:1239px){
+  .toc{position:static;width:auto;padding:0 2px 18px}
+  .toc .in{position:static;padding:0;display:flex;flex-wrap:wrap;gap:4px 24px}
+  .toc p{margin:0}.toc ol{display:flex;flex-wrap:wrap;gap:4px 24px}
+  .toc a[aria-current]{font-weight:400;color:#666}
+}
+@media print{.toc{display:none}}
+
+/* 위계: 대항목 > 프로젝트·사례 제목 > 성과 문구 > 소제목 */
+.result{font-size:17px;line-height:1.6}
+.pull{font-size:18px}
+@media print{.result,.pull{font-size:10pt}}
+
+/* 대항목: 위쪽 굵은 선과 큰 제목 */
+h2{font-size:23px;font-weight:700;line-height:1.4;padding-top:16px;border-top:4px solid var(--ink)}
+section{margin-top:84px}
+@media print{h2{font-size:12pt;padding-top:2mm;border-top-width:2pt}section{margin-top:9mm}}
