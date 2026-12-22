@@ -1,5 +1,5 @@
-/* 디자인 시안: 종이 없이 넓은 여백, 이력서와 같은 타자기 글꼴, 왼쪽 레일 목차, 적갈색 포인트. 내용은 career.html과 같다 */
-:root{--ink:#1b1a18;--body:#3a3935;--mute:#77746c;--line:#dcd9d0;--accent:#9c3d2a;--type:"Courier Prime","Nanum Gothic Coding",monospace;--mono:var(--type)}
+/* 디자인 시안: 종이 없이 넓은 여백, 이력서와 같은 타자기 글꼴, 왼쪽 바깥 여백에 목차. 내용은 career.html과 같다 */
+:root{--ink:#1b1a18;--body:#3a3935;--mute:#77746c;--line:#dcd9d0;--accent:#1b1a18;--type:"Courier Prime","Nanum Gothic Coding",monospace;--mono:var(--type)}
 html{background:#f8f7f3}
 body.j{font-size:15px;line-height:1.75;padding:0 28px 96px}
 .j .nav{max-width:1110px;margin:0 auto;padding:22px 0;gap:6px 30px}
@@ -21,17 +21,17 @@ body.j{font-size:15px;line-height:1.75;padding:0 28px 96px}
 .j .track{background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 20%)}
 .j .bar{height:14px;border-radius:0;background:var(--ink)}
 .j .tl .row:hover .bar{background:var(--accent)}
-/* 왼쪽 레일 + 본문 */
-.j section{margin-top:120px;padding-left:270px}
+/* 본문은 전체 폭 */
+.j section{margin-top:110px}
 .j h2{font-size:24px;font-weight:700;padding-bottom:16px}
 .j h2::before{content:"※";font-size:12px;font-weight:400;vertical-align:5px;margin-right:9px;color:var(--mute)}
-.j .toc{left:0;right:auto;width:220px;font-size:14px}
-.j .toc .in{margin-top:var(--rail,748px);top:36px}
-.j .toc p{display:none}
-.j .toc ol{gap:0}
-.j .toc a{display:flex;justify-content:space-between;color:var(--mute);border-top:1px solid var(--line);padding:11px 4px}
-.j .toc a::after{content:"›"}
-.j .toc a:hover,.j .toc a[aria-current]{color:var(--accent);text-decoration:none}
+/* 목차: 본문 바깥 왼쪽 여백. 인적사항 아래에서 시작해 스크롤하면 화면 위에 붙는다 */
+.j .nav,.j .desk{max-width:min(1040px,calc(100vw - 400px))}
+.j .toc{right:calc(100% + 28px);width:148px;font-size:13.5px}
+.j .toc .in{margin-top:var(--toc,307px);top:36px}
+.j .toc p{margin-bottom:12px}
+.j .toc a{color:var(--mute)}
+.j .toc a:hover,.j .toc a[aria-current]{color:var(--ink)}
 /* 프로젝트 */
 .j .pj.one{padding:44px 0 36px}
 .j .one>header h3{font-size:20px;}
@@ -52,11 +52,11 @@ body.j{font-size:15px;line-height:1.75;padding:0 28px 96px}
 .j .pull{font-size:19px;}
 .j .no{color:var(--accent);font-weight:700}
 .j pre{font-family:var(--mono);background:#efede6}
-@media (max-width:1100px){
-  .j section{padding-left:0;margin-top:84px}
-  .j .toc{position:static;width:auto;margin:0 0 8px}
-  .j .toc .in{margin:0;display:block}
-  .j .toc ol{display:grid}
+@media (max-width:1239px){
+  .j .nav,.j .desk{max-width:1040px}
+  .j section{margin-top:84px}
+  .j .toc{width:auto;margin-top:18px}
+  .j .toc .in{margin:0}
 }
 @media (max-width:760px){
   body.j{padding:0 20px 72px}
@@ -65,11 +65,7 @@ body.j{font-size:15px;line-height:1.75;padding:0 28px 96px}
   .j .tl .row,.j .tl .axis{grid-template-columns:1fr}
   .j .one .meta dd:nth-of-type(1),.j .one .meta dd:nth-of-type(4){width:auto}
 }
-/* 틀은 넓게, 글줄은 한 줄 40자 안팎으로 */
-.j .three dd,.j .dot,.j .case p,.j .block p{max-width:610px}
 .j .three>div{grid-template-columns:3.2em 1fr;gap:18px}
 .j .skill .three{gap:8px;margin-top:10px}
 .j .solve:has(>.skill){gap:34px;margin-top:34px}
-/* 타자기 글꼴은 글자 폭이 넓어서 본문을 조금 넓히고 본문·제목 간격으로 덩어리를 나눈다 */
-.j .three dd,.j .dot,.j .case p,.j .block p{max-width:680px}
 .j .name{letter-spacing:1px}
