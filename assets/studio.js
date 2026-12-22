@@ -19,7 +19,7 @@ const BASE = {
   resDir: 'col', resH: 'l', resV: 't', chartH: 'l', chartV: 't',
   itemDir: 'col', itemH: 'l', itemV: 't', headW: 230,
   bodyDir: 'row', bodyH: 'l', bodyV: 't', listDir: 'col', listH: 'l', listV: 't',
-  font: 'type', ls: 0, padL: 0, headGap: 18,
+  font: 'type', ls: 0, padL: 0, headGap: 18, jobS: 13.5, sideF: 13,
   dia: {}, diaW: 100, diaH: 'c', diaText: 14, diaLook: 'line',
 };
 // 글꼴 10가지. 파일은 fonts/pick에 있고, 고른 글꼴만 저장된 페이지가 불러온다. bold가 없으면 브라우저가 굵기를 만든다
@@ -38,7 +38,7 @@ const FONTS = {
 const family = (k) => [...FONTS[k][1].map(([f]) => `"pick-${f}"`), ...(k === 'type' ? ['"Courier Prime"'] : []), '"Nanum Gothic Coding"', 'monospace'].join(',');
 const faces = (k, base) => FONTS[k][1].flatMap(([f, bold]) => (bold ? [400, 700] : [400]).map((w) => `@font-face{font-family:"pick-${f}";src:url(${base}fonts/pick/${f}-${w}.woff2) format("woff2");font-weight:${w};font-display:swap}`)).join('\n');
 // 지금 쓰는 모양. '처음 모양으로'를 누르면 여기로 돌아온다 (BASE는 스타일 파일의 원래 값이라 바꾸지 않는다)
-const START = { ...BASE, name: 16, metaDir: 'half', metaH: 'r', metaV: 't', padL: 28, headGap: 22 };
+const START = { ...BASE, sideF: 13, name: 13, jobS: 13, ct: 13, toc: 13, metaDir: 'half', metaH: 'r', metaV: 't', padL: 28, headGap: 22 };
 const PRESET = {
   '기본': {},
   '촘촘하게': { gapProj: 52, gapSkill: 22, gapRow: 3, lh: 1.6, body: 14.5, title: 19, result: 15, skill: 15.5, barH: 11 },
@@ -56,9 +56,9 @@ const align = (k, need = (s) => s[k + 'Dir'] === 'row', dir = true) => [
 const ALLH = ['titleH', 'metaH', 'resH', 'chartH', 'itemH', 'bodyH', 'listH'];
 const GROUPS = [
   { id: 'font', t: '글꼴', f: [{ ...pick('font', '글꼴', Object.fromEntries(Object.entries(FONTS).map(([k, v]) => [k, v[0]]))), font: true }, range('ls', '글자 사이', -1, 2, .1)] },
-  { id: 'side', t: '왼쪽·오른쪽 사이드바', f: [pick('idPos', '인적사항', SIDE), pick('tocPos', '목차', SIDE), pick('first', '같은 쪽일 때', { id: '인적사항 먼저', toc: '목차 먼저' }), range('sideW', '사이드바 폭', 120, 260, 4), range('sideGap', '본문과 간격', 12, 80, 2), range('sideTop', '시작 높이', 0, 420, 4), pick('stick', '스크롤하면', { on: '위에 붙기', off: '같이 올라가기' }), pick('sideLine', '본문 쪽 선', { off: '없음', on: '가는 선' })] },
-  { id: 'person', t: '인적사항', f: [range('name', '이름 크기', 15, 36, .5), pick('job', '직무', ON), pick('contact', '연락처', ON), range('ct', '연락처 크기', 10, 16, .5), ...align('person')] },
-  { id: 'toc', t: '목차', f: [pick('tocHead', "'목차' 글자", ON), range('toc', '글자 크기', 11, 18, .5), range('tocGap', '항목 사이', 2, 30, 1), pick('tocMark', '지금 위치', { bold: '굵게', under: '밑줄', bar: '왼쪽 선', none: '진하게만' }), pick('tocSub', '프로젝트 이름', ON), ...align('toc')] },
+  { id: 'side', t: '왼쪽·오른쪽 사이드바', f: [pick('idPos', '인적사항', SIDE), pick('tocPos', '목차', SIDE), pick('first', '같은 쪽일 때', { id: '인적사항 먼저', toc: '목차 먼저' }), { ...range('sideF', '글자 크기 통일', 10, 20, .5), also: ['name', 'jobS', 'ct', 'toc'] }, range('sideW', '사이드바 폭', 120, 260, 4), range('sideGap', '본문과 간격', 12, 80, 2), range('sideTop', '시작 높이', 0, 420, 4), pick('stick', '스크롤하면', { on: '위에 붙기', off: '같이 올라가기' }), pick('sideLine', '본문 쪽 선', { off: '없음', on: '가는 선' })] },
+  { id: 'person', t: '인적사항', f: [range('name', '이름 크기', 10, 36, .5), pick('job', '직무', ON), range('jobS', '직무 크기', 10, 20, .5), pick('contact', '연락처', ON), range('ct', '연락처 크기', 10, 20, .5), ...align('person')] },
+  { id: 'toc', t: '목차', f: [pick('tocHead', "'목차' 글자", ON), range('toc', '글자 크기', 10, 20, .5), range('tocGap', '항목 사이', 2, 30, 1), pick('tocMark', '지금 위치', { bold: '굵게', under: '밑줄', bar: '왼쪽 선', none: '진하게만' }), pick('tocSub', '프로젝트 이름', ON), ...align('toc')] },
   { id: 'doc', t: '문서 제목·대항목·간트차트', f: [pick('docH', '문서 제목', HA), pick('headH', '대항목', HA), pick('ganttH', '간트 프로젝트명', HA)] },
   { id: 'all', t: '전체 배치', f: [range('w', '전체 폭', 760, 1280, 20), range('gapProj', '프로젝트 사이', 24, 160, 4), pick('rule', '사이 구분선', { off: '없음', on: '가는 선' }), range('padL', '본문 들여쓰기', 0, 80, 2), range('headGap', '제목과 본문', 6, 60, 2)], order: true },
   { id: 'title', t: '프로젝트명과 기간', f: [range('title', '글자 크기', 15, 30, .5), pick('titleW', '굵기', { bold: '굵게', normal: '보통' }), pick('date', '기간 배치', { below: '세로로', right: '가로로' }), ...align('title', (s) => s.date === 'right', false)] },
@@ -163,7 +163,7 @@ function toCss(s, base = '../') {
   if (s.sideLine === 'on') side.push(`${t}.left .in{border-right:1px solid var(--line);padding-right:14px;margin-right:-${Math.round(s.sideGap / 2)}px}`, `${t}.right .in{border-left:1px solid var(--line);padding-left:14px;margin-left:-${Math.round(s.sideGap / 2)}px}`);
   side.push(`${t} .ct{font-size:${s.ct}px}`, `${t} .ct a{white-space:normal;overflow-wrap:anywhere}`, `${t} ol{gap:${s.tocGap}px}`, `${t} ol ol{gap:${Math.round(s.tocGap * .75)}px;margin-top:${Math.round(s.tocGap * .75)}px}`);
   out.push(`@media screen and (min-width:1240px){\n${side.join('\n')}\n}`);
-  out.push(`${t} .name{font-size:${s.name}px}`, `${t} nav{font-size:${s.toc}px}`);
+  out.push(`${t} .name{font-size:${s.name}px}`, `${t} nav{font-size:${s.toc}px}`, `${t} .role{font-size:${s.jobS}px}`);
   if (s.job === 'off') out.push(`${t} .role{display:none}`);
   if (s.contact === 'off') out.push(`${t} .ct{display:none}`);
   if (s.tocHead === 'off') out.push(`${t} nav>p{display:none}`);
@@ -420,7 +420,7 @@ function buildPanel() {
       } else {
         const r = document.createElement('input');
         Object.assign(r, { type: 'range', min: f.min, max: f.max, step: f.step, id: 'r-' + f.k }); name.htmlFor = r.id;
-        r.dataset.k = f.k; r.dataset.u = f.u; r.oninput = () => set({ [f.k]: +r.value }, f.k);
+        r.dataset.k = f.k; r.dataset.u = f.u; r.oninput = () => set(Object.fromEntries([f.k, ...(f.also || [])].map((k) => [k, +r.value])), f.k);
         row.append(r, document.createElement('output'));
       }
       d.append(row);

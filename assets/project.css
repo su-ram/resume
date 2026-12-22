@@ -1,5 +1,5 @@
 /* 프로젝트 컴포넌트 디자인. studio에서 저장하면 이 파일이 통째로 바뀐다 */
-/*studio:{"w":1020,"gapProj":80,"gapSkill":34,"rule":"on","order":["result","skill","chart","dia"],"title":20,"titleW":"bold","date":"right","tag":"box","role":"on","result":16,"resultW":"normal","resultStyle":"plain","chart":"on","cols":"2","barH":13,"before":"hatch","skill":16.5,"mark":"*","label":"off","body":15,"lh":1.75,"gapRow":6,"idPos":"right","tocPos":"left","first":"id","sideW":176,"sideGap":36,"sideTop":184,"stick":"on","sideLine":"off","name":15,"job":"on","contact":"off","ct":12,"tocHead":"on","toc":12,"tocGap":12,"tocMark":"bold","tocSub":"off","personDir":"col","personH":"l","personV":"t","tocDir":"col","tocH":"l","tocV":"t","docH":"c","headH":"l","ganttH":"l","titleH":"l","titleV":"m","metaDir":"half","metaH":"r","metaV":"t","resDir":"col","resH":"l","resV":"t","chartH":"l","chartV":"t","itemDir":"col","itemH":"l","itemV":"t","headW":230,"bodyDir":"row","bodyH":"l","bodyV":"t","listDir":"col","listH":"l","listV":"t","font":"type","ls":0,"padL":28,"headGap":22,"dia":{},"diaW":100,"diaH":"c","diaText":14,"diaLook":"line"}*/
+/*studio:{"w":1020,"gapProj":80,"gapSkill":34,"rule":"on","order":["result","skill","chart","dia"],"title":20,"titleW":"bold","date":"right","tag":"box","role":"on","result":16,"resultW":"normal","resultStyle":"plain","chart":"on","cols":"2","barH":13,"before":"hatch","skill":16.5,"mark":"*","label":"off","body":15,"lh":1.75,"gapRow":6,"idPos":"right","tocPos":"left","first":"id","sideW":176,"sideGap":36,"sideTop":184,"stick":"on","sideLine":"off","name":13,"job":"on","contact":"off","ct":13,"tocHead":"on","toc":13,"tocGap":12,"tocMark":"bold","tocSub":"off","personDir":"col","personH":"l","personV":"t","tocDir":"col","tocH":"l","tocV":"t","docH":"c","headH":"l","ganttH":"l","titleH":"l","titleV":"m","metaDir":"half","metaH":"r","metaV":"t","resDir":"col","resH":"l","resV":"t","chartH":"l","chartV":"t","itemDir":"col","itemH":"l","itemV":"t","headW":230,"bodyDir":"row","bodyH":"l","bodyV":"t","listDir":"col","listH":"l","listV":"t","font":"type","ls":0,"padL":28,"headGap":22,"jobS":13,"sideF":13,"dia":{},"diaW":100,"diaH":"c","diaText":14,"diaLook":"line"}*/
 body.j .nav,body.j .desk{max-width:1020px}
 @media screen and (min-width:1240px){body.j .nav,body.j .desk{max-width:min(1020px,calc(100vw - 472px))}}
 @media screen and (min-width:1240px){
@@ -7,13 +7,14 @@ body.j main .toc{width:176px}
 body.j main .toc.left{right:calc(100% + 36px)}
 body.j main .toc.right{left:calc(100% + 36px)}
 body.j main .toc .in{margin-top:184px}
-body.j main .toc .ct{font-size:12px}
+body.j main .toc .ct{font-size:13px}
 body.j main .toc .ct a{white-space:normal;overflow-wrap:anywhere}
 body.j main .toc ol{gap:12px}
 body.j main .toc ol ol{gap:9px;margin-top:9px}
 }
-body.j main .toc .name{font-size:15px}
-body.j main .toc nav{font-size:12px}
+body.j main .toc .name{font-size:13px}
+body.j main .toc nav{font-size:13px}
+body.j main .toc .role{font-size:13px}
 body.j main .toc .ct{display:none}
 @media screen{body.j main .pj.one{padding:44px 0 36px}}
 body.j main .pj.one+.pj.one{border-top:1px solid var(--line)}
