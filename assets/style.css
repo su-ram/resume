@@ -152,13 +152,14 @@ pre .ph{color:#777}
 h2{text-decoration:none}
 h2::before{content:"* ";color:var(--ink)}
 
-/* 과제·기간·역할·기술: 원형 불릿 */
-.meta{grid-template-columns:3.7em 1fr}
-.meta dt{position:relative;padding-left:1.05em}
-.meta dt::before{content:"";position:absolute;left:.15em;top:.62em;width:5px;height:5px;border:1px solid #555;border-radius:50%}
+/* 과제·기간·역할·기술: 항목명 없이 속이 찬 원형 불릿 */
+.meta{display:block}
+.meta dd{position:relative;padding-left:1.1em}
+.meta dd+dt+dd{margin-top:4px}
+.meta dd::before{content:"";position:absolute;left:.1em;top:.62em;width:5px;height:5px;border-radius:50%;background:#161616}
 
-/* 소제목: [ ] 대신 › */
-.solve h4::before,.block>h4::before,.more h4::before,.strength h4::before{content:"› ";color:#888}
+/* 소제목: [ ] 대신 # */
+.solve h4::before,.block>h4::before,.more h4::before,.strength h4::before{content:"# ";color:#888}
 .solve h4::after,.block>h4::after,.more h4::after,.strength h4::after{content:none}
 
 /* 간트차트: 연도 칸 음영, 행 구분선, 굵은 막대 */
@@ -177,14 +178,21 @@ h2::before{content:"* ";color:var(--ink)}
 
 /* 자기소개: A4 비율 종이, 아래는 여백 */
 .sheet.letter{aspect-ratio:210/297;padding:72px 84px 72px}
-.letter .id{margin-top:0;margin-bottom:56px}
-.letter .say{max-width:none;margin:0}
+.letter .say{max-width:none;margin:0;padding-top:132px}
 @media (max-width:760px){
   .id{display:block}.id .ct{text-align:left;margin-top:8px}
-  .sheet.letter{aspect-ratio:auto;padding:40px 22px 120px}
+  .sheet.letter{aspect-ratio:auto;padding:40px 22px 120px}.letter .say{padding-top:120px}
 }
 @media print{
   .id{margin-top:4mm;padding-bottom:3mm}.id .ct{text-align:right}
   .track{min-height:5.5mm}.bar{height:2.4mm}.tl .t{padding:1mm 0}
-  .sheet.letter{aspect-ratio:auto;padding:14mm 0 0}.letter .id{margin-bottom:10mm}.letter .say{max-width:none}
+  .sheet.letter{aspect-ratio:auto;padding:14mm 0 0}.letter .say{max-width:none}
 }
+
+/* 배경·주요 업무는 항상 펼침 */
+.more{margin-top:22px;padding-bottom:0}
+/* 기술적 도전과 개선 설계: 번호 목록 */
+.no{display:inline-block;min-width:1.7em}
+.case>.small{margin-top:4px}
+.case+.case{margin-top:56px}
+@media print{.more{margin-top:2.5mm}.case+.case{margin-top:6mm}.meta dd+dt+dd{margin-top:.5mm}.meta dd::before{print-color-adjust:exact;-webkit-print-color-adjust:exact}}

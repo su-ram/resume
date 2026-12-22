@@ -133,6 +133,9 @@ header.hd{display:flex!important;flex-direction:row!important;justify-content:sp
 .hd .ct{text-align:right!important;line-height:1.6}
 .hd .ct *{text-align:right!important}
 @media (max-width:760px){header.hd{flex-direction:column!important;align-items:flex-start!important;gap:3mm}.hd .ct,.hd .ct *{text-align:left!important}}
+/* 대항목: 밑줄 대신 * */
+h2{text-decoration:none!important}
+h2::before{content:"* "}
 </style><link rel="stylesheet" href="fonts/courier-prime/400.css"><link rel="stylesheet" href="fonts/courier-prime/700.css"><link rel="stylesheet" href="fonts/nanum-gothic-coding/400.css"><link rel="stylesheet" href="fonts/nanum-gothic-coding/700.css"><meta name="description" content="Java·Spring 백엔드 소프트웨어 엔지니어 김수람. 데이터 정합성 설계, 확장 가능한 연동 구조, AI 기반 개발 자동화.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
