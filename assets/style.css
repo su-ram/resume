@@ -197,9 +197,9 @@ h2::before{content:"* ";color:var(--ink)}
 .case+.case{margin-top:56px}
 @media print{.more{margin-top:2.5mm}.case+.case{margin-top:6mm}.meta dd+dt+dd{margin-top:.5mm}.meta dd::before{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 
-/* 목차: 왼쪽 여백에서 인적사항 바로 아래 높이에 고정한다. 여백이 없는 좁은 화면에서는 인적사항 밑에 둔다 */
+/* 목차: 왼쪽 여백에서 인적사항 바로 아래 높이에서 시작하고, 스크롤을 내리면 화면 맨 위에 붙는다. 여백이 없는 좁은 화면에서는 인적사항 밑에 둔다 */
 .toc{position:absolute;top:0;bottom:0;right:calc(100% + 20px);width:min(180px,calc((100vw - 920px)/2 - 36px));font-size:13.5px;line-height:1.5;text-shadow:none}
-.toc .in{position:sticky;margin-top:218px;top:290px}
+.toc .in{position:sticky;margin-top:218px;top:24px}
 .toc p{color:var(--mute);margin-bottom:12px}
 .toc ol{list-style:none;display:grid;gap:12px}
 .toc a{display:block;text-decoration:none;color:#666}
