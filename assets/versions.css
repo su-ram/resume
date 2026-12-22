@@ -32,4 +32,10 @@ section.top{margin-top:40px}
 .hist{display:grid;grid-template-columns:1fr 1fr;gap:26px 36px;margin-top:32px}
 .hist h3{font-size:15px}.hist p{font-size:14px;line-height:1.6}
 @media (max-width:760px){.hist{grid-template-columns:1fr}.co2{display:block}.co2 span{display:block}}
+/* D안 */
+.solve:has(>.skill){gap:26px}
+.skill h4{font-size:16px;font-weight:700}
+.skill .three{margin-top:8px;gap:6px}
+.skill .three>div:last-child dt{font-weight:400;color:var(--mute)}
+.skill .three>div:last-child dd{font-weight:400}
 @media print{.ver{display:none}}
