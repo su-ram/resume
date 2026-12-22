@@ -19,7 +19,7 @@ const BASE = {
   itemDir: 'col', itemH: 'l', itemV: 't', headW: 230,
   bodyDir: 'row', bodyH: 'l', bodyV: 't', listDir: 'col', listH: 'l', listV: 't',
   font: 'type', ls: 0, padL: 0, headGap: 18, jobS: 13.5, sideF: 13,
-  code: {}, dia: {}, diaW: 100, diaH: 'c', diaText: 14, diaLook: 'line',
+  panel: 'off', code: {}, dia: {}, diaW: 100, diaH: 'c', diaText: 14, diaLook: 'line',
 };
 // 글꼴 10가지. 파일은 fonts/pick에 있고, 고른 글꼴만 저장된 페이지가 불러온다. bold가 없으면 브라우저가 굵기를 만든다
 const FONTS = {
@@ -37,7 +37,7 @@ const FONTS = {
 const family = (k) => [...FONTS[k][1].map(([f]) => `"pick-${f}"`), ...(k === 'type' ? ['"Courier Prime"'] : []), '"Nanum Gothic Coding"', 'monospace'].join(',');
 const faces = (k, base) => FONTS[k][1].flatMap(([f, bold]) => (bold ? [400, 700] : [400]).map((w) => `@font-face{font-family:"pick-${f}";src:url(${base}fonts/pick/${f}-${w}.woff2) format("woff2");font-weight:${w};font-display:swap}`)).join('\n');
 // 지금 쓰는 모양. '처음 모양으로'를 누르면 여기로 돌아온다 (BASE는 스타일 파일의 원래 값이라 바꾸지 않는다)
-const START = { ...BASE, sideF: 13, name: 13, jobS: 13, ct: 13, toc: 13, metaDir: 'half', metaH: 'r', metaV: 't', padL: 28, headGap: 22 };
+const START = { ...BASE, panel: 'on', chartH: 'c', sideF: 13, name: 13, jobS: 13, ct: 13, toc: 13, metaDir: 'half', metaH: 'r', metaV: 't', padL: 28, headGap: 22 };
 const PRESET = {
   '기본': {},
   '촘촘하게': { gapProj: 52, gapSkill: 22, gapRow: 3, lh: 1.6, body: 14.5, title: 19, skill: 15.5, barH: 11 },
@@ -59,7 +59,7 @@ const GROUPS = [
   { id: 'person', t: '인적사항', f: [range('name', '이름 크기', 10, 36, .5), pick('job', '직무', ON), range('jobS', '직무 크기', 10, 20, .5), pick('contact', '연락처', ON), range('ct', '연락처 크기', 10, 20, .5), ...align('person')] },
   { id: 'toc', t: '목차', f: [pick('tocHead', "'목차' 글자", ON), range('toc', '글자 크기', 10, 20, .5), range('tocGap', '항목 사이', 2, 30, 1), pick('tocMark', '지금 위치', { bold: '굵게', under: '밑줄', bar: '왼쪽 선', none: '진하게만' }), pick('tocSub', '프로젝트 이름', ON), ...align('toc')] },
   { id: 'doc', t: '문서 제목·대항목·간트차트', f: [pick('docH', '문서 제목', HA), pick('headH', '대항목', HA), pick('ganttH', '간트 프로젝트명', HA)] },
-  { id: 'all', t: '전체 배치', f: [range('w', '전체 폭', 760, 1280, 20), range('gapProj', '프로젝트 사이', 24, 160, 4), pick('rule', '사이 구분선', { off: '없음', on: '가는 선' }), range('padL', '본문 들여쓰기', 0, 80, 2), range('headGap', '제목과 본문', 6, 60, 2)], order: true },
+  { id: 'all', t: '전체 배치', f: [range('w', '전체 폭', 760, 1280, 20), range('gapProj', '프로젝트 사이', 24, 160, 4), pick('rule', '사이 구분선', { off: '없음', on: '가는 선' }), range('padL', '본문 들여쓰기', 0, 80, 2), range('headGap', '제목과 본문', 6, 60, 2), pick('panel', '도식·표 바탕', { on: '코드처럼 구분', off: '없음' })], order: true },
   { id: 'title', t: '프로젝트명과 기간', f: [range('title', '글자 크기', 15, 30, .5), pick('titleW', '굵기', { bold: '굵게', normal: '보통' }), pick('date', '기간 배치', { below: '세로로', right: '가로로' }), ...align('title', (s) => s.date === 'right', false)] },
   { id: 'meta', t: '과제·기술·역할', f: [pick('tag', '과제·기술', { box: '상자', line: '한 줄', off: '숨기기' }), pick('role', '역할', ON), pick('metaDir', '배치', { half: '반반', row: '가로로', col: '세로로' }), ...align('meta', (s) => s.metaDir !== 'col', false)] },
   { id: 'chart', t: '그래프와 수치', f: [pick('chart', '표시', ON), pick('cols', '배치', { 1: '세로로', 2: '가로로' }), range('barH', '막대 두께', 6, 26, 1), pick('before', '이전 막대', { light: '연한 색', hatch: '빗금', line: '테두리만' }), ...align('chart', (s) => s.cols === '2', false)] },
@@ -126,7 +126,9 @@ function alignCss(s, p, t, add) {
   }
   // 그래프와 수치
   if (on('chartH')) {
-    q(' .cmp', `grid-template-columns:${s.cols === '2' ? 'repeat(2,minmax(0,380px))' : 'minmax(0,560px)'};justify-content:${J[s.chartH]}`);
+    // 막대 길이를 고정 단위로 두어, 빈 칸이 아니라 실제 보이는 폭을 기준으로 정렬한다
+    q(' .cmp', `grid-template-columns:${s.cols === '2' ? 'max-content max-content' : 'max-content'};justify-content:${J[s.chartH]};column-gap:64px`);
+    q(' .cmp i::before', 'flex:none;width:calc(var(--v)*min(2.6px,.22vw))');
     add(' .nums', `justify-content:${J[s.chartH]}`); add(' .nums>div', `text-align:${T[s.chartH]}`); add(' .ref', `text-align:${T[s.chartH]}`);
   }
   if (s.cols === '1') q(' .nums', `flex-direction:column;align-items:${J[s.chartH]}`);
@@ -202,6 +204,15 @@ function toCss(s, base = '../') {
   add(' .three dt', `font-size:${s.body - 1}px;line-height:${(s.lh * s.body / (s.body - 1)).toFixed(3)}`);
   if (s.endW === 'bold') add(' .skill .three>.fin dd', 'font-weight:700');
   if (s.label === 'off') { add(' .three dt', 'display:none'); add(' .three>div', 'grid-template-columns:1fr'); }
+  if (s.panel === 'on') {
+    // 도식, 비교 표, 그래프, 수치를 코드 상자와 같은 바탕의 영역으로 묶는다
+    add(' .dia, .cmp, .nums, .vs', 'background:#efede6');
+    add(' .dia', 'margin:16px 0 0;padding:24px 20px 18px');
+    add(' .cmp, .nums', 'margin-top:14px;padding:18px 22px 20px');
+    add(' .vs', 'margin-top:12px'); add(' .vs tr>*', 'border:0'); add(' .vs tr+tr>*', 'border-top:1px solid #dcd9d0');
+    add(' .vs tbody th', 'padding:11px 20px'); add(' .vs td', 'padding:11px 20px 11px 0');
+    add(' .ref', 'margin-top:8px');
+  }
   out.push(...alignCss(s, p, t, add));
   return `/* 프로젝트 컴포넌트 디자인. studio에서 저장하면 이 파일이 통째로 바뀐다 */\n/*studio:${JSON.stringify(s).replace(/\*\//g, '*\\/')}*/\n${out.join('\n')}\n`;
 }
