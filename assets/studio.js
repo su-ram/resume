@@ -131,7 +131,7 @@ function alignCss(s, p, t, add) {
   if (s.cols === '2' && on('chartV')) q(' .cmp, .nums', `align-items:${V[s.chartV]}`);
   // 항목 제목과 내용
   if (on('itemH')) add(' .solve h4', `text-align:${T[s.itemH]}`);
-  if (s.itemDir === 'row') { q(' .solve>div', `display:grid;grid-template-columns:${s.headW}px 1fr;gap:20px;align-items:${V[s.itemV]}`); q(' .solve .three,>div>.solve .dot', 'margin-top:0'); q(' .solve .cmp, .solve .nums, .solve .ref', 'grid-column:2;margin-top:0'); q(' .solve .dot li:first-child', 'margin-top:0'); }
+  if (s.itemDir === 'row') { q(' .solve>div', `display:grid;grid-template-columns:${s.headW}px 1fr;gap:20px;align-items:${V[s.itemV]}`); q(' .solve .three,>div>.solve .dot', 'margin-top:0'); q(' .solve .cmp, .solve .nums, .solve .ref, .solve .ex', 'grid-column:2;margin-top:0;min-width:0'); q(' .solve .dot li:first-child', 'margin-top:0'); }
   // 상황·행동·결과
   if (on('bodyH')) add(' .three dd', `text-align:${T[s.bodyH]}`);
   if (s.bodyDir === 'col') { add(' .three>div', 'grid-template-columns:1fr;gap:0'); if (on('bodyH')) add(' .three dt', `text-align:${T[s.bodyH]}`); }
@@ -198,7 +198,7 @@ function toCss(s, base = '../') {
   add(' .three', `gap:${s.gapRow}px`);
   add(' .three dd, .dot li', `font-size:${s.body}px;line-height:${s.lh}`);
   add(' .three dt', `font-size:${s.body - 1}px;line-height:${(s.lh * s.body / (s.body - 1)).toFixed(3)}`);
-  if (s.endW === 'bold') add(' .three>div:last-child dd', 'font-weight:700');
+  if (s.endW === 'bold') add(' .skill .three>.end dd', 'font-weight:700');
   if (s.label === 'off') { add(' .three dt', 'display:none'); add(' .three>div', 'grid-template-columns:1fr'); }
   out.push(...alignCss(s, p, t, add));
   return `/* 프로젝트 컴포넌트 디자인. studio에서 저장하면 이 파일이 통째로 바뀐다 */\n/*studio:${JSON.stringify(s).replace(/\*\//g, '*\\/')}*/\n${out.join('\n')}\n`;
@@ -224,7 +224,7 @@ function place() {
   const top = tocNav.querySelector('a[href="#projects"]')?.parentElement; let sub = top?.querySelector('ol');
   if (top && state.tocSub === 'on') {
     if (!sub) { sub = frame.createElement('ol'); top.append(sub); }
-    const list = [...frame.querySelectorAll('.pj')].map((p) => [p.id, p.querySelector('h3').textContent]);
+    const list = [...frame.querySelectorAll('#projects .pj')].map((p) => [p.id, p.querySelector('h3').textContent]);
     if (sub.children.length !== list.length || list.some(([, t], i) => sub.children[i].textContent !== t)) sub.replaceChildren(...list.map(([id, t]) => { const li = frame.createElement('li'), a = frame.createElement('a'); a.href = '#' + id; a.textContent = t; li.append(a); return li; }));
   } else sub?.remove();
   if (bin.left.innerHTML + '|' + bin.right.innerHTML !== before) htmlDirty = true;
@@ -308,7 +308,7 @@ const TPL = {
   CHILD { int id PK
     int parent_id FK }`,
 };
-const host = (k) => k.startsWith('case') ? frame.querySelectorAll('.case')[k.slice(4) - 1] : frame.querySelector(`#${k}>div`);
+const host = (k) => frame.querySelector(`#${k}>div`);
 let drawing = Promise.resolve(), seq = 0;
 const drawn = new Map(), look = () => `${state.font}|${state.diaText}|${state.diaLook}`;
 function syncDia() {
@@ -340,7 +340,7 @@ async function drawOne(k, d, key) {
     if (!f) {
       f = frame.createElement('figure'); f.className = 'dia'; f.dataset.dia = k;
       const h = host(k); if (!h) return;
-      k.startsWith('case') ? (h.querySelector('.small') || h.querySelector('h3')).after(f) : h.insertBefore(f, h.querySelector('.solve'));
+      h.insertBefore(f, h.querySelector('.solve'));
     }
     f.innerHTML = svg; f.dataset.src = d.src; f.dataset.look = look(); caption(f, d.cap); htmlDirty = true;
     if (k === $('#dia-at')?.value) diaMsg('');
@@ -366,7 +366,7 @@ function buildDia(d) {
     diaMsg(''); set({ dia }, 'dia-' + k);
   };
   $('#dia-src').oninput = $('#dia-cap').oninput = () => { clearTimeout(wait); wait = setTimeout(put, 500); };
-  $('#dia-at').onchange = () => { diaMsg(''); fillDia(); (host($('#dia-at').value)?.closest('.pj,.case'))?.scrollIntoView({ behavior: 'smooth' }); };
+  $('#dia-at').onchange = () => { diaMsg(''); fillDia(); (host($('#dia-at').value)?.closest('.pj'))?.scrollIntoView({ behavior: 'smooth' }); };
   for (const [t, src] of Object.entries(TPL)) {
     const b = document.createElement('button'); b.textContent = t;
     b.onclick = () => { if ($('#dia-src').value.trim() && !confirm('지금 글을 이 틀로 바꿀까요?')) return; $('#dia-src').value = src; put(); };
@@ -462,7 +462,7 @@ frameEl.addEventListener('load', () => {
   });
   $('#jump').replaceChildren(new Option('맨 위 (사이드바)', ''), ...[...frame.querySelectorAll('.pj')].map((p) => new Option(p.querySelector('h3').textContent, p.id)));
   const spot = (v, t) => { const o = new Option(t, v); o.dataset.t = t; return o; };
-  $('#dia-at').replaceChildren(...[...frame.querySelectorAll('.pj')].map((p) => spot(p.id, p.querySelector('h3').textContent)), ...[...frame.querySelectorAll('.case')].map((c, i) => spot('case' + (i + 1), c.querySelector('h3').textContent)));
+  $('#dia-at').replaceChildren(...[...frame.querySelectorAll('.pj')].map((p) => spot(p.id, p.querySelector('h3').textContent)));
   drawn.clear();
   $('#edit').checked = false; textDirty = htmlDirty = false; person = tocNav = null;
   paint(); fit();
