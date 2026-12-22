@@ -38,4 +38,27 @@ section.top{margin-top:40px}
 .skill .three{margin-top:8px;gap:6px}
 .skill .three>div:last-child dt{font-weight:400;color:var(--mute)}
 .skill .three>div:last-child dd{font-weight:400}
+/* D안: 프로젝트 1단 */
+.pj.one{display:block;padding:36px 0 40px}
+.one>header{position:relative;margin-bottom:18px}
+.one>header h3{font-size:20px;padding-right:180px}
+.one .meta{display:flex;flex-wrap:wrap;margin-top:4px;color:var(--mute)}
+.one .meta dd,.one .meta dd+dt+dd{padding:0;margin:0}
+.one .meta dd::before{content:none}
+.one .meta dd:nth-of-type(1){order:1}
+.one .meta dd:nth-of-type(2){position:absolute;right:0;top:5px}
+.one .meta dd:nth-of-type(3){order:3;width:100%;color:var(--body)}
+.one .meta dd:nth-of-type(4){order:2}
+.one .meta dd:nth-of-type(4)::before{content:"|";position:static;display:inline;width:auto;height:auto;background:none;margin:0 .6em 0 0}
+.one .meta dd:nth-of-type(1){margin-right:.6em}
+.one .result br{display:none}
+.one .cmp{grid-template-columns:1fr 1fr;gap:14px 40px}
+.one .solve{margin-top:22px}
+@media (max-width:760px){
+  .one>header h3{padding-right:0}
+  .one .meta dd:nth-of-type(2){position:static;order:0;width:100%}
+  .one .meta dd:nth-of-type(4){width:100%}.one .meta dd:nth-of-type(4)::before{content:none}
+  .one .cmp{grid-template-columns:1fr}
+}
+@media print{.pj.one{padding:4mm 0}.one>header{margin-bottom:2mm}.one>header h3{font-size:11pt}.one .meta dd:nth-of-type(2){top:.5mm}}
 @media print{.ver{display:none}}
