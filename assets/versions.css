@@ -1,0 +1,35 @@
+/* 경력기술서 구성 비교용 A·B·C안 */
+.ver{max-width:920px;margin:-6px auto 18px;display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13px;text-shadow:none}
+.ver a{color:#666;text-decoration:none}
+.ver a:hover,.ver a[aria-current]{color:var(--ink);text-decoration:underline}
+.ver a[aria-current]{font-weight:700}
+section.top{margin-top:40px}
+.toc .in{margin-top:218px}
+.solve.first{margin-top:12px}
+/* A안 */
+.three{display:grid;gap:12px}
+.three>div{display:grid;grid-template-columns:3em 1fr;gap:14px}
+.three dt{color:var(--mute)}
+.three>div:last-child dt,.three>div:last-child dd{color:var(--ink);font-weight:700}
+.three+.small{margin-top:12px}
+/* B안 */
+.co2{display:flex;justify-content:space-between;gap:16px;margin-top:20px;color:var(--ink)}
+.rep{list-style:none;counter-reset:r;margin-top:18px;display:grid;gap:26px}
+.rep>li{counter-increment:r;position:relative;padding-left:2em}
+.rep>li::before{content:counter(r) ".";position:absolute;left:0;font-weight:700;font-size:17px;color:var(--ink);line-height:1.6}
+.rep a{font-size:17px;font-weight:700;color:var(--ink);text-decoration:none;line-height:1.6}
+.rep a:hover{text-decoration:underline}
+.rep>li>span{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
+/* C안 */
+.lead{margin-top:14px;font-size:16px;color:var(--ink)}
+.ev{padding:26px 0}
+.ev>header .small{margin-top:6px}
+.ev .block:first-child,.ev .solve:first-child{margin-top:0}
+.plan{display:inline-block;font-size:13px;line-height:1.5;border:1px solid #888;padding:1px 8px;margin-bottom:12px;color:#444}
+.plan+.solve{margin-top:0}
+.ev .cmp:first-child,.ev .nums:first-child{margin-top:0}
+.ev .code{min-width:0}.ev>div{min-width:0}.ev pre{white-space:pre-wrap}
+.hist{display:grid;grid-template-columns:1fr 1fr;gap:26px 36px;margin-top:32px}
+.hist h3{font-size:15px}.hist p{font-size:14px;line-height:1.6}
+@media (max-width:760px){.hist{grid-template-columns:1fr}.co2{display:block}.co2 span{display:block}}
+@media print{.ver{display:none}}
