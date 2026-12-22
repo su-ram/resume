@@ -198,7 +198,7 @@ function toCss(s, base = '../') {
   add(' .three', `gap:${s.gapRow}px`);
   add(' .three dd, .dot li', `font-size:${s.body}px;line-height:${s.lh}`);
   add(' .three dt', `font-size:${s.body - 1}px;line-height:${(s.lh * s.body / (s.body - 1)).toFixed(3)}`);
-  if (s.endW === 'bold') add(' .skill .three>.end dd', 'font-weight:700');
+  if (s.endW === 'bold') add(' .skill .three>.fin dd', 'font-weight:700');
   if (s.label === 'off') { add(' .three dt', 'display:none'); add(' .three>div', 'grid-template-columns:1fr'); }
   out.push(...alignCss(s, p, t, add));
   return `/* 프로젝트 컴포넌트 디자인. studio에서 저장하면 이 파일이 통째로 바뀐다 */\n/*studio:${JSON.stringify(s).replace(/\*\//g, '*\\/')}*/\n${out.join('\n')}\n`;

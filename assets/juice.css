@@ -59,7 +59,7 @@ body.j{font-size:15px;line-height:1.75;padding:0 28px 96px}
 .j .pull{font-size:19px;}
 .j .no{color:var(--accent);font-weight:700}
 .j .ex{margin-top:16px}
-.j .skill .three>div:last-child:not(.end) dd{color:var(--body)}
+.j .skill .three>div:last-child:not(.fin) dd{color:var(--body)}
 .j pre{font-family:var(--mono);background:#efede6}
 @media (max-width:1239px){
   .j .nav,.j .desk{max-width:1040px}
