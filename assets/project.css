@@ -1,36 +1,42 @@
 /* 프로젝트 컴포넌트 디자인. studio에서 저장하면 이 파일이 통째로 바뀐다 */
-/*studio:{"w":1040,"gapProj":80,"gapSkill":34,"rule":"off","order":["result","chart","dia","skill"],"title":20,"titleW":"bold","date":"right","tag":"box","role":"on","result":16,"resultW":"normal","resultStyle":"plain","chart":"on","cols":"2","barH":13,"before":"light","skill":16.5,"mark":"none","label":"on","body":15,"lh":1.75,"gapRow":6,"idPos":"left","tocPos":"left","first":"id","sideW":148,"sideGap":28,"sideTop":84,"stick":"on","sideLine":"off","name":16,"job":"on","contact":"on","ct":12,"tocHead":"on","toc":13.5,"tocGap":12,"tocMark":"bold","tocSub":"off","personDir":"col","personH":"l","personV":"t","tocDir":"col","tocH":"l","tocV":"t","docH":"c","headH":"l","ganttH":"l","titleH":"l","titleV":"m","metaDir":"half","metaH":"r","metaV":"t","resDir":"col","resH":"l","resV":"t","chartH":"l","chartV":"t","itemDir":"col","itemH":"l","itemV":"t","headW":230,"bodyDir":"row","bodyH":"l","bodyV":"t","listDir":"col","listH":"l","listV":"t","font":"type","ls":0,"dia":{},"diaW":100,"diaH":"c","diaText":14,"diaLook":"line"}*/
-body.j .nav,body.j .desk{max-width:1040px}
-@media screen and (min-width:1240px){body.j .nav,body.j .desk{max-width:min(1040px,calc(100vw - 400px))}}
+/*studio:{"w":1020,"gapProj":80,"gapSkill":34,"rule":"on","order":["result","skill","chart","dia"],"title":20,"titleW":"bold","date":"right","tag":"box","role":"on","result":16,"resultW":"normal","resultStyle":"plain","chart":"on","cols":"2","barH":13,"before":"hatch","skill":16.5,"mark":"*","label":"off","body":15,"lh":1.75,"gapRow":6,"idPos":"right","tocPos":"left","first":"id","sideW":176,"sideGap":36,"sideTop":184,"stick":"on","sideLine":"off","name":15,"job":"on","contact":"off","ct":12,"tocHead":"on","toc":12,"tocGap":12,"tocMark":"bold","tocSub":"off","personDir":"col","personH":"l","personV":"t","tocDir":"col","tocH":"l","tocV":"t","docH":"c","headH":"l","ganttH":"l","titleH":"l","titleV":"m","metaDir":"half","metaH":"r","metaV":"t","resDir":"col","resH":"l","resV":"t","chartH":"l","chartV":"t","itemDir":"col","itemH":"l","itemV":"t","headW":230,"bodyDir":"row","bodyH":"l","bodyV":"t","listDir":"col","listH":"l","listV":"t","font":"type","ls":0,"dia":{},"diaW":100,"diaH":"c","diaText":14,"diaLook":"line"}*/
+body.j .nav,body.j .desk{max-width:1020px}
+@media screen and (min-width:1240px){body.j .nav,body.j .desk{max-width:min(1020px,calc(100vw - 472px))}}
 @media screen and (min-width:1240px){
-body.j main .toc{width:148px}
-body.j main .toc.left{right:calc(100% + 28px)}
-body.j main .toc.right{left:calc(100% + 28px)}
-body.j main .toc .in{margin-top:84px}
+body.j main .toc{width:176px}
+body.j main .toc.left{right:calc(100% + 36px)}
+body.j main .toc.right{left:calc(100% + 36px)}
+body.j main .toc .in{margin-top:184px}
 body.j main .toc .ct{font-size:12px}
 body.j main .toc .ct a{white-space:normal;overflow-wrap:anywhere}
 body.j main .toc ol{gap:12px}
 body.j main .toc ol ol{gap:9px;margin-top:9px}
 }
-body.j main .toc .name{font-size:16px}
-body.j main .toc nav{font-size:13.5px}
+body.j main .toc .name{font-size:15px}
+body.j main .toc nav{font-size:12px}
+body.j main .toc .ct{display:none}
 @media screen{body.j main .pj.one{padding:44px 0 36px}}
+body.j main .pj.one+.pj.one{border-top:1px solid var(--line)}
 body.j main .pj.one>div{display:flex;flex-direction:column}
 body.j main .pj.one>div>.res{order:1}
 body.j main .pj.one .result{margin-top:4px}
-body.j main .pj.one>div>.cmp,body.j main .pj.one>div>.nums,body.j main .pj.one>div>.ref{order:2}
-body.j main .pj.one>div>.solve{order:4}
-body.j main .pj.one>div>.dia{order:3}
+body.j main .pj.one>div>.cmp,body.j main .pj.one>div>.nums,body.j main .pj.one>div>.ref{order:3}
+body.j main .pj.one>div>.solve{order:2}
+body.j main .pj.one>div>.dia{order:4}
 body.j main .pj.one>header h3{font-size:20px;font-weight:bold}
 body.j main .pj.one .result{font-size:16px;font-weight:normal}
 body.j main .pj.one .result{border-left:0;padding-left:0}
 @media (min-width:761px){body.j main .pj.one .cmp{grid-template-columns:1fr 1fr}}
 body.j main .pj.one .cmp i::before{height:13px}
+body.j main .pj.one .cmp i:not(.now)::before{background:repeating-linear-gradient(135deg,#8a877e 0 1px,transparent 1px 5px);border-color:#2b2b2b}
 body.j main .pj.one>div>.solve{gap:34px;margin-top:34px}
 body.j main .pj.one h4{font-size:16.5px;font-weight:700}
+body.j main .pj.one h4::before{content:"* ";color:#8a877e}
 body.j main .pj.one .three{gap:6px}
 body.j main .pj.one .three dd,body.j main .pj.one .dot li{font-size:15px;line-height:1.75}
 body.j main .pj.one .three dt{font-size:14px;line-height:1.875}
+body.j main .pj.one .three dt{display:none}
+body.j main .pj.one .three>div{grid-template-columns:1fr}
 @media (min-width:761px){
 body.j main .pj.one>header .meta dd:nth-of-type(2){top:5px}
 body.j main .pj.one>header .meta{justify-content:flex-end;align-items:flex-start}

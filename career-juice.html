@@ -23,12 +23,11 @@
 <div class="desk">
 <main class="sheet">
 <h1 class="doc-t" aria-label="경력기술서">경 력 기 술 서</h1>
-<aside class="toc left" aria-label="왼쪽 사이드바"><div class="in"><div class="id"><div class="who"><div class="name">김수람</div><div class="role">소프트웨어 엔지니어</div></div><div class="ct"><a href="mailto:swamys0031@gmail.com">swamys0031@gmail.com</a><br><a href="https://github.com/su-ram">github.com/su-ram</a></div></div>
-<nav aria-label="목차"><p>목차</p><ol>
+<aside class="toc left" aria-label="왼쪽 사이드바"><div class="in"><nav aria-label="목차"><p>목차</p><ol>
 <li><a href="#projects">프로젝트</a></li>
 <li><a href="#challenge">기술적 도전과 개선 설계</a></li>
 </ol></nav></div></aside>
-<aside class="toc right" aria-label="오른쪽 사이드바"><div class="in"></div></aside>
+<aside class="toc right" aria-label="오른쪽 사이드바"><div class="in"><div class="id"><div class="who"><div class="name">김수람</div><div class="role">소프트웨어 엔지니어</div></div><div class="ct"><a href="mailto:swamys0031@gmail.com">swamys0031@gmail.com</a><br><a href="https://github.com/su-ram">github.com/su-ram</a></div></div></div></aside>
 <nav class="tl" aria-label="프로젝트 바로가기">
       <div class="axis"><span>프로젝트</span><span class="years"><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></span></div>
       <a class="row trade" href="#erp"><span class="t"><span>글로벌 ERP 수출입 모듈 설계·연동과 해외 법인 롤아웃</span></span><span class="track"><span class="bar" style="--s:68.3;--w:30.0"></span></span></a>
@@ -46,7 +45,7 @@
 <article class="pj one" id="genai"><header><h3>생성형 AI 업무 지원 서비스 프론트엔드 구축</h3><dl class="meta"><dt class="sr">과제</dt><dd>사내 생성형 AI 서비스</dd><dt class="sr">기간</dt><dd>2023.02 – 2023.08</dd><dt class="sr">역할</dt><dd>Vue 프론트엔드 전담</dd><dt class="sr">기술</dt><dd>Vue.js, ChatGPT API</dd></dl></header><div><div class="res"><h4 class="lead">성과</h4><p class="result">6개 업무 화면 공통 구조로 개발, 본사 대상 오픈</p></div><div class="solve"><div class="skill"><h4>공통 컴포넌트와 프롬프트 템플릿 설계</h4><dl class="three"><div><dt>상황</dt><dd>사용자가 좋은 질문을 만들기 어려워 답변 품질에 편차가 있고, 업무마다 화면을 따로 만들면 개발 비용 증가</dd></div><div><dt>행동</dt><dd>업무별 옵션과 답변 스타일 선택을 공통 컴포넌트로 만들어 프롬프트 템플릿과 결합, API 호출과 상태관리 모듈화</dd></div><div><dt>결과</dt><dd>문서작성, 요약·번역, 고객상담 등 6개 업무 화면을 같은 구조로 개발, 2023년 7월 본사 대상 정식 오픈</dd></div></dl></div></div></div></article>
 <article class="pj one" id="ads"><header><h3>광고 플랫폼 웹 개발</h3><dl class="meta"><dt class="sr">과제</dt><dd>CJ ENM 광고 플랫폼 구축</dd><dt class="sr">기간</dt><dd>2022.05 – 2023.01</dd><dt class="sr">역할</dt><dd>웹 화면 개발</dd><dt class="sr">기술</dt><dd>Vue.js</dd></dl></header><div><div class="res"><h4 class="lead">성과</h4><p class="result">집계 대시보드 개발, 모바일 웹앱 전환</p></div><div class="solve"><div class="skill"><h4>집계 데이터 대시보드 개발</h4><dl class="three"><div><dt>행동</dt><dd>광고 클릭 수 등 집계 데이터 대시보드, 공지사항·Q&amp;A 게시판 개발</dd></div><div><dt>결과</dt><dd>모바일 웹앱으로 전환</dd></div></dl></div></div></div></article>
 </div></section>
-<section id="challenge" ><div>
+<section id="challenge"><div>
   <h2>기술적 도전과 개선 설계</h2>
   <div class="case"><h3 class="pull"><span class="no">1.</span>90만 건 입고 데이터를 조인하는 DDP 정산 대상 조회 튜닝</h3><p class="small">FILA 글로벌 ERP, MSSQL</p>
   <div class="block"><h4>문제 상황</h4><ul class="dot"><li>DDP(관세지급인도) 정산 대상 조회 쿼리 수행 시간 7.6초</li><li>최종 결과는 약 200건이나, 약 22만 건 원본 테이블에 90만 건 물류 입고 테이블과 45만 건 규모 테이블을 한 번에 조인하는 구조</li></ul></div>

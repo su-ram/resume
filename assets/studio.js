@@ -1,6 +1,6 @@
 // 프로젝트 컴포넌트 편집: 설정값으로 assets/project.css를 만들고, 미리보기에 바로 입힌다
 const $ = (s) => document.querySelector(s);
-const PAGE = 'career-juice.html', CSS = 'assets/project.css', KEY = 'project-studio';
+const PAGE = 'career.html', CSS = 'assets/project.css', KEY = 'project-studio';
 const BASE = {
   w: 1040, gapProj: 80, gapSkill: 34, rule: 'off', order: ['result', 'chart', 'dia', 'skill'],
   title: 20, titleW: 'bold', date: 'right',
@@ -497,22 +497,28 @@ $('#save').onclick = async () => {
   say('저장하는 중입니다.');
   try {
     await drawing;
-    const css = toCss(state);
+    const css = toCss(state), page = textDirty || htmlDirty ? await pageHtml() : null;
+    // 편집용 서버(node studio-server.mjs)로 열었으면 브라우저 종류와 상관없이 바로 저장된다
+    const res = await fetch('/__save', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ [CSS]: css, ...(page ? { [PAGE]: page } : {}) }) }).catch(() => null);
+    if (res?.ok && (await res.text()) === 'saved') {
+      const wrote = textDirty; saved = JSON.stringify(state); textDirty = htmlDirty = false; paint();
+      say(`저장했습니다. 경력기술서를 새로고침하면 보입니다.${wrote ? ' 고친 글도 함께 저장했습니다.' : ''}`); return;
+    }
     if (!window.showDirectoryPicker) {
       download('project.css', css); if (textDirty || htmlDirty) download(PAGE, await pageHtml());
-      say('이 브라우저는 폴더에 바로 저장할 수 없어 파일로 내려받았습니다. project.css는 resume/assets 폴더에, career-juice.html은 resume 폴더에 넣어 주세요.', true); return;
+      say('아직 반영되지 않았습니다. 파일을 다운로드 폴더에 받아 두었습니다. 터미널에서 npx serve를 끄고 node studio-server.mjs 로 다시 열면 바로 저장됩니다.', true); return;
     }
     if (!dir) {
       say('resume 폴더를 골라 주세요. 한 번만 고르면 됩니다.');
       const d = await showDirectoryPicker({ mode: 'readwrite' });
-      try { await d.getFileHandle(PAGE); await d.getDirectoryHandle('assets'); } catch { say('이 폴더에는 career-juice.html이 없습니다. IdeaProjects 안의 resume 폴더를 골라 주세요.', true); return; }
+      try { await d.getFileHandle(PAGE); await d.getDirectoryHandle('assets'); } catch { say('이 폴더에는 career.html이 없습니다. IdeaProjects 안의 resume 폴더를 골라 주세요.', true); return; }
       dir = d;
     }
     const html = textDirty || htmlDirty ? await pageHtml() : null;
     await write(dir, CSS, css);
     if (html) await write(dir, PAGE, html);
     const wrote = textDirty; saved = JSON.stringify(state); textDirty = htmlDirty = false;
-    say(`저장했습니다. career-juice를 새로고침하면 보입니다.${wrote ? ' 고친 글도 함께 저장했습니다.' : ''}`);
+    say(`저장했습니다. 경력기술서를 새로고침하면 보입니다.${wrote ? ' 고친 글도 함께 저장했습니다.' : ''}`);
   } catch (e) {
     say(e.name === 'AbortError' ? '저장을 취소했습니다.' : `저장하지 못했습니다: ${e.message}`, e.name !== 'AbortError');
   }
