@@ -27,6 +27,9 @@
 <style>
 /* 종이 오른쪽 아래 귀퉁이의 그림 */
 .sheet.letter{position:relative}
+/* 종이를 좌우 2단으로 보고 글은 왼쪽 단에만 둔다 */
+@media (min-width:761px){.letter .say{width:calc(50% - 20px)}}
+@media print{.letter .say{width:calc(50% - 5mm)}}
 .letter .pic{position:absolute;right:40px;bottom:40px;width:250px;height:auto;display:block}
 @media (max-width:760px){.sheet.letter{padding-bottom:160px}.letter .pic{right:22px;bottom:24px;width:190px}}
 @media print{.sheet.letter{padding-bottom:0}.letter .pic{position:fixed;right:0;bottom:0;width:56mm}}
