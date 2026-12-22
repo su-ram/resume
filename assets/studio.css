@@ -34,3 +34,10 @@ details>.f:last-child,details>.ord:last-child{margin-bottom:12px}
 .ord{list-style:none;padding-bottom:4px}
 .ord li{display:flex;align-items:center;gap:6px;padding:5px 0}.ord span{flex:1}.ord button{padding:3px 10px}
 @media (max-width:900px){body{height:auto}.work{grid-template-columns:1fr}.stage{height:60vh}#panel{border-left:0;border-top:1px solid #cfcbc0}}
+.dia-ed{display:grid;gap:7px;padding:4px 0 16px}
+.dia-ed label{margin-top:6px}.dia-ed select{max-width:100%;width:100%}
+.dia-ed textarea,.dia-ed input{width:100%;border:1px solid #bdb8ab;background:#fff;padding:8px;font-size:13px;line-height:1.5}
+.dia-ed textarea{resize:vertical;white-space:pre;overflow:auto}
+.dia-ed .seg{flex-wrap:wrap;gap:4px}.dia-ed .seg button{border:1px solid #bdb8ab;padding:4px 9px;font-size:13px}
+#dia-err{white-space:pre-wrap;font-size:12px;font-family:inherit}#dia-err:empty{display:none}
+#g-font .seg button{flex:1 1 45%;font-size:15px}#g-font .f.wide{grid-template-columns:1fr}

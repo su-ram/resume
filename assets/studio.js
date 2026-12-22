@@ -2,7 +2,7 @@
 const $ = (s) => document.querySelector(s);
 const PAGE = 'career-juice.html', CSS = 'assets/project.css', KEY = 'project-studio';
 const BASE = {
-  w: 1040, gapProj: 80, gapSkill: 34, rule: 'off', order: ['result', 'chart', 'skill'],
+  w: 1040, gapProj: 80, gapSkill: 34, rule: 'off', order: ['result', 'chart', 'dia', 'skill'],
   title: 20, titleW: 'bold', date: 'right',
   tag: 'box', role: 'on',
   result: 16, resultW: 'normal', resultStyle: 'plain',
@@ -19,7 +19,24 @@ const BASE = {
   resDir: 'col', resH: 'l', resV: 't', chartH: 'l', chartV: 't',
   itemDir: 'col', itemH: 'l', itemV: 't', headW: 230,
   bodyDir: 'row', bodyH: 'l', bodyV: 't', listDir: 'col', listH: 'l', listV: 't',
+  font: 'type', ls: 0,
+  dia: {}, diaW: 100, diaH: 'c', diaText: 14, diaLook: 'line',
 };
+// 글꼴 10가지. 파일은 fonts/pick에 있고, 고른 글꼴만 저장된 페이지가 불러온다. bold가 없으면 브라우저가 굵기를 만든다
+const FONTS = {
+  type: ['타자기', []],
+  elite: ['낡은 타자기', [['elite']]],
+  plexmono: ['플렉스 모노', [['plexmono', 1], ['plexkr', 1]]],
+  d2: ['D2코딩', [['d2', 1]]],
+  suit: ['수트', [['suit', 1]]],
+  pretendard: ['프리텐다드', [['pretendard', 1]]],
+  gowundodum: ['고운돋움', [['gowundodum']]],
+  myeongjo: ['나눔명조', [['myeongjo', 1]]],
+  gowunbatang: ['고운바탕', [['gowunbatang', 1]]],
+  notoserif: ['본명조', [['notoserif', 1]]],
+};
+const family = (k) => [...FONTS[k][1].map(([f]) => `"pick-${f}"`), ...(k === 'type' ? ['"Courier Prime"'] : []), '"Nanum Gothic Coding"', 'monospace'].join(',');
+const faces = (k, base) => FONTS[k][1].flatMap(([f, bold]) => (bold ? [400, 700] : [400]).map((w) => `@font-face{font-family:"pick-${f}";src:url(${base}fonts/pick/${f}-${w}.woff2) format("woff2");font-weight:${w};font-display:swap}`)).join('\n');
 // 지금 쓰는 모양. '처음 모양으로'를 누르면 여기로 돌아온다 (BASE는 스타일 파일의 원래 값이라 바꾸지 않는다)
 const START = { ...BASE, name: 16, metaDir: 'half', metaH: 'r', metaV: 't' };
 const PRESET = {
@@ -38,6 +55,7 @@ const align = (k, need = (s) => s[k + 'Dir'] === 'row', dir = true) => [
 ];
 const ALLH = ['titleH', 'metaH', 'resH', 'chartH', 'itemH', 'bodyH', 'listH'];
 const GROUPS = [
+  { id: 'font', t: '글꼴', f: [{ ...pick('font', '글꼴', Object.fromEntries(Object.entries(FONTS).map(([k, v]) => [k, v[0]]))), font: true }, range('ls', '글자 사이', -1, 2, .1)] },
   { id: 'side', t: '왼쪽·오른쪽 사이드바', f: [pick('idPos', '인적사항', SIDE), pick('tocPos', '목차', SIDE), pick('first', '같은 쪽일 때', { id: '인적사항 먼저', toc: '목차 먼저' }), range('sideW', '사이드바 폭', 120, 260, 4), range('sideGap', '본문과 간격', 12, 80, 2), range('sideTop', '시작 높이', 0, 420, 4), pick('stick', '스크롤하면', { on: '위에 붙기', off: '같이 올라가기' }), pick('sideLine', '본문 쪽 선', { off: '없음', on: '가는 선' })] },
   { id: 'person', t: '인적사항', f: [range('name', '이름 크기', 15, 36, .5), pick('job', '직무', ON), pick('contact', '연락처', ON), range('ct', '연락처 크기', 10, 16, .5), ...align('person')] },
   { id: 'toc', t: '목차', f: [pick('tocHead', "'목차' 글자", ON), range('toc', '글자 크기', 11, 18, .5), range('tocGap', '항목 사이', 2, 30, 1), pick('tocMark', '지금 위치', { bold: '굵게', under: '밑줄', bar: '왼쪽 선', none: '진하게만' }), pick('tocSub', '프로젝트 이름', ON), ...align('toc')] },
@@ -47,11 +65,18 @@ const GROUPS = [
   { id: 'meta', t: '과제·기술·역할', f: [pick('tag', '과제·기술', { box: '상자', line: '한 줄', off: '숨기기' }), pick('role', '역할', ON), pick('metaDir', '배치', { half: '반반', row: '가로로', col: '세로로' }), ...align('meta', (s) => s.metaDir !== 'col', false)] },
   { id: 'result', t: '성과 문구', f: [range('result', '글자 크기', 14, 28, .5), pick('resultW', '굵기', { normal: '보통', bold: '굵게' }), pick('resultStyle', '모양', { bar: '왼쪽 선', plain: '글자만', under: '밑줄', fill: '바탕색' }), ...align('res')] },
   { id: 'chart', t: '그래프와 수치', f: [pick('chart', '표시', ON), pick('cols', '배치', { 1: '세로로', 2: '가로로' }), range('barH', '막대 두께', 6, 26, 1), pick('before', '이전 막대', { light: '연한 색', hatch: '빗금', line: '테두리만' }), ...align('chart', (s) => s.cols === '2', false)] },
+  { id: 'dia', t: '도식', f: [range('diaW', '폭', 40, 100, 5, '%'), pick('diaH', '가로 정렬', HA), range('diaText', '글자 크기', 11, 20, 1), pick('diaLook', '상자', { line: '테두리', fill: '연한 바탕' })], dia: true },
   { id: 'skill', t: '항목 제목', f: [range('skill', '글자 크기', 13, 24, .5), pick('mark', '앞 기호', { none: '없음', '#': '#', '*': '*', '›': '›', '■': '■' }), range('gapSkill', '항목 사이', 10, 80, 2), ...align('item'), { ...range('headW', '제목 칸 폭', 120, 380, 10), need: (s) => s.itemDir === 'row' || s.resDir === 'row' }] },
   { id: 'body', t: '상황·행동·결과', f: [pick('label', '라벨', ON), range('body', '글자 크기', 13, 20, .5), range('lh', '줄 간격', 1.3, 2.2, .05, ''), range('gapRow', '줄 사이', 0, 24, 1), ...align('body', (s) => s.bodyDir === 'row' && s.label === 'on')] },
   { id: 'list', t: '구현 범위·협업 목록', f: align('list') },
 ];
 
+const diaCss = (s) => `body.j main .dia{margin:20px 0 4px;overflow-x:auto;text-align:${{ l: 'left', c: 'center', r: 'right' }[s.diaH]}}
+body.j main .dia svg{display:inline-block;width:${s.diaW}%;height:auto;vertical-align:top}
+body.j main .dia svg,body.j main .dia svg *{font-family:var(--type)!important}
+body.j main .dia figcaption{margin-top:8px;font-size:13.5px;color:var(--mute)}
+@media (max-width:760px){body.j main .dia svg{width:auto;min-width:560px;max-width:none!important}}
+@media print{body.j main .dia{overflow:visible;break-inside:avoid}}`;
 // 기본값과 다른 정렬만 CSS로 만든다
 function alignCss(s, p, t, add) {
   const J = { l: 'flex-start', c: 'center', r: 'flex-end' }, T = { l: 'left', c: 'center', r: 'right' }, V = { t: 'flex-start', m: 'center', b: 'flex-end' };
@@ -125,9 +150,11 @@ function alignCss(s, p, t, add) {
 }
 
 const FIELD = Object.fromEntries(GROUPS.flatMap((g) => g.f).map((f) => [f.k, f]));
-function toCss(s) {
+function toCss(s, base = '../') {
   const p = 'body.j main .pj.one', out = [];
   const add = (sel, body) => out.push(`${sel.split(',').map((x) => p + x).join(',')}{${body}}`);
+  if (s.font !== 'type') out.push(faces(s.font, base), `:root{--type:${family(s.font)}}`);
+  if (s.ls) out.push(`body.j main{letter-spacing:${s.ls}px}`);
   // 사이드바는 본문 바깥 여백에 있으므로, 폭과 간격만큼 본문 최대 폭을 줄여 잘리지 않게 한다
   out.push(`body.j .nav,body.j .desk{max-width:${s.w}px}`, `@media screen and (min-width:1240px){body.j .nav,body.j .desk{max-width:min(${s.w}px,calc(100vw - ${2 * (s.sideW + s.sideGap + 24)}px))}}`);
   const t = 'body.j main .toc', side = [];
@@ -151,6 +178,8 @@ function toCss(s) {
   add(' .result', 'margin-top:4px');
   add('>div>.cmp,>div>.nums,>div>.ref', `order:${n('chart')}`);
   add('>div>.solve', `order:${n('skill')}`);
+  add('>div>.dia', `order:${n('dia')}`);
+  if (Object.keys(s.dia).length) out.push(diaCss(s));
   if (n('result') > 1) add('>div>.res', 'margin-top:28px');
   add('>header h3', `font-size:${s.title}px;font-weight:${s.titleW}`);
   if (s.date === 'below') {
@@ -181,7 +210,7 @@ function toCss(s) {
   add(' .three dt', `font-size:${s.body - 1}px;line-height:${(s.lh * s.body / (s.body - 1)).toFixed(3)}`);
   if (s.label === 'off') { add(' .three dt', 'display:none'); add(' .three>div', 'grid-template-columns:1fr'); }
   out.push(...alignCss(s, p, t, add));
-  return `/* 프로젝트 컴포넌트 디자인. studio에서 저장하면 이 파일이 통째로 바뀐다 */\n/*studio:${JSON.stringify(s)}*/\n${out.join('\n')}\n`;
+  return `/* 프로젝트 컴포넌트 디자인. studio에서 저장하면 이 파일이 통째로 바뀐다 */\n/*studio:${JSON.stringify(s).replace(/\*\//g, '*\\/')}*/\n${out.join('\n')}\n`;
 }
 
 let state = { ...BASE }, saved = '', past = [], textDirty = false, htmlDirty = false, frame = null, dir = null;
@@ -190,7 +219,7 @@ const say = (t, warn) => { $('#msg').textContent = t; $('#msg').classList.toggle
 const dirty = () => textDirty || htmlDirty || JSON.stringify(state) !== saved;
 
 // 인적사항과 목차를 고른 쪽 사이드바로 옮긴다. 글 구조가 바뀌므로 저장할 때 HTML도 함께 쓴다
-let person = null, tocNav = null;
+let person = null, tocNav = null, ready = false;
 function place() {
   person ??= frame.querySelector('.toc .id'); tocNav ??= frame.querySelector('.toc nav');
   if (!person || !tocNav) return;
@@ -210,11 +239,12 @@ function place() {
   if (bin.left.innerHTML + '|' + bin.right.innerHTML !== before) htmlDirty = true;
 }
 function paint() {
-  if (frame) {
+  if (frame && ready) {
     place();
     let el = frame.getElementById('studio-live');
     if (!el) { el = frame.createElement('style'); el.id = 'studio-live'; frame.head.append(el); frame.querySelector(`link[href$="${CSS}"]`)?.setAttribute('media', 'not all'); }
-    el.textContent = toCss(state);
+    el.textContent = toCss(state, '');
+    syncDia();
   }
   for (const el of document.querySelectorAll('[data-k]')) {
     const v = state[el.dataset.k];
@@ -223,7 +253,7 @@ function paint() {
     const f = FIELD[el.dataset.k];
     if (f?.need) { el.disabled = !f.need(state); el.closest('.f').title = el.disabled ? '가로로 배치했을 때 쓸 수 있습니다' : ''; }
   }
-  drawOrder();
+  drawOrder(); fillDia();
   $('#undo').disabled = !past.length;
   try { localStorage.setItem(KEY, JSON.stringify({ base: saved, state })); } catch {}
 }
@@ -237,7 +267,7 @@ function set(patch, key = '') {
   paint();
 }
 
-const NAMES = { result: '성과 문구', chart: '그래프와 수치', skill: '역량 상세' };
+const NAMES = { result: '성과 문구', chart: '그래프와 수치', dia: '도식', skill: '역량 상세' };
 function drawOrder() {
   $('#order').replaceChildren(...state.order.map((k, i) => {
     const li = document.createElement('li'), s = document.createElement('span');
@@ -250,6 +280,114 @@ function drawOrder() {
     }
     return li;
   }));
+}
+/* 도식: Mermaid 글을 여기서 그림(SVG)으로 바꿔 넣는다. 저장된 페이지는 Mermaid 없이도 보인다 */
+const TPL = {
+  '시스템 구성도': `flowchart LR
+  subgraph EXT[외부 시스템]
+    A[시스템 A]
+    B[시스템 B]
+  end
+  subgraph APP[우리 서비스]
+    API[연동 API]
+    JOB[배치]
+    DB[(DB)]
+  end
+  A -->|REST| API
+  B -->|파일| JOB
+  API --> DB
+  JOB --> DB`,
+  '처리 흐름': `flowchart TD
+  S[요청] --> C{조건}
+  C -->|예| P[처리]
+  C -->|아니오| R[되돌림]`,
+  '시퀀스': `sequenceDiagram
+  participant U as 사용자
+  participant S as 서비스
+  participant X as 외부 시스템
+  U->>S: 요청
+  S->>X: 호출
+  X-->>S: 응답
+  S-->>U: 결과`,
+  '테이블 관계': `erDiagram
+  PARENT ||--o{ CHILD : has
+  PARENT { int id PK }
+  CHILD { int id PK
+    int parent_id FK }`,
+};
+const host = (k) => k.startsWith('case') ? frame.querySelectorAll('.case')[k.slice(4) - 1] : frame.querySelector(`#${k}>div`);
+let drawing = Promise.resolve(), seq = 0;
+const drawn = new Map(), look = () => `${state.font}|${state.diaText}|${state.diaLook}`;
+function syncDia() {
+  for (const f of frame.querySelectorAll('.dia')) if (!state.dia[f.dataset.dia]) { f.remove(); drawn.delete(f.dataset.dia); htmlDirty = true; }
+  for (const [k, d] of Object.entries(state.dia)) {
+    let f = frame.querySelector(`.dia[data-dia="${k}"]`);
+    if (f) caption(f, d.cap);
+    const key = d.src + '|' + look();
+    if (f && !drawn.has(k) && f.dataset.look === look() && f.dataset.src === d.src) drawn.set(k, key);
+    if (drawn.get(k) === key) continue;
+    drawn.set(k, key);
+    drawing = drawing.then(() => drawOne(k, d, key));
+  }
+}
+function caption(f, t) {
+  let c = f.querySelector('figcaption');
+  if (!t) { c?.remove(); return; }
+  if (!c) { c = frame.createElement('figcaption'); f.append(c); }
+  if (c.textContent !== t) { c.textContent = t; htmlDirty = true; }
+}
+async function drawOne(k, d, key) {
+  if (drawn.get(k) !== key) return;
+  const fill = state.diaLook === 'fill', id = `dia-${k}-${++seq}`;
+  try {
+    await Promise.all([document.fonts.load(`14px ${family(state.font).split(',')[0]}`, '가A'), document.fonts.load(`14px "Nanum Gothic Coding"`, '가')]);
+    mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: 'base', fontFamily: family(state.font), fontSize: state.diaText, htmlLabels: false, flowchart: { htmlLabels: false }, themeVariables: { fontFamily: family(state.font), fontSize: state.diaText + 'px', background: '#f8f7f3', mainBkg: fill ? '#ebe8df' : '#f8f7f3', primaryColor: fill ? '#ebe8df' : '#f8f7f3', primaryTextColor: '#1b1a18', primaryBorderColor: '#1b1a18', secondaryColor: '#ebe8df', tertiaryColor: '#f8f7f3', lineColor: '#1b1a18', textColor: '#1b1a18', titleColor: '#1b1a18', clusterBkg: fill ? '#f3f1ea' : 'transparent', clusterBorder: '#a9a59a', edgeLabelBackground: '#f8f7f3', actorBkg: fill ? '#ebe8df' : '#f8f7f3', actorBorder: '#1b1a18', noteBkgColor: '#ebe8df', noteBorderColor: '#a9a59a' } });
+    const { svg } = await mermaid.render(id, d.src);
+    let f = frame.querySelector(`.dia[data-dia="${k}"]`);
+    if (!f) {
+      f = frame.createElement('figure'); f.className = 'dia'; f.dataset.dia = k;
+      const h = host(k); if (!h) return;
+      k.startsWith('case') ? (h.querySelector('.small') || h.querySelector('h3')).after(f) : h.insertBefore(f, h.querySelector('.solve'));
+    }
+    f.innerHTML = svg; f.dataset.src = d.src; f.dataset.look = look(); caption(f, d.cap); htmlDirty = true;
+    if (k === $('#dia-at')?.value) diaMsg('');
+  } catch (e) {
+    document.getElementById('d' + id)?.remove(); document.getElementById(id)?.remove();
+    if (k === $('#dia-at')?.value) diaMsg('그릴 수 없는 줄이 있습니다. 마지막으로 그려진 도식을 그대로 두었습니다.\n' + String(e.message || e).split('\n').slice(0, 4).join('\n'));
+  }
+}
+const diaMsg = (t) => { $('#dia-err').textContent = t; };
+function buildDia(d) {
+  const box = document.createElement('div'); box.className = 'dia-ed';
+  box.innerHTML = `<label for="dia-at">넣을 곳</label><select id="dia-at"></select>
+<label for="dia-src">Mermaid 글</label><textarea id="dia-src" rows="12" spellcheck="false" placeholder="여기에 Mermaid 글을 붙여 넣거나 아래 틀을 고르세요"></textarea>
+<pre id="dia-err" role="status"></pre>
+<div class="seg" role="group" aria-label="틀 고르기"></div>
+<label for="dia-cap">도식 설명 (선택)</label><input id="dia-cap" type="text">
+<button id="dia-del">이 도식 지우기</button>`;
+  d.append(box);
+  let wait = 0;
+  const put = () => {
+    const k = $('#dia-at').value, src = $('#dia-src').value.trim(), cap = $('#dia-cap').value.trim(), dia = { ...state.dia };
+    if (src) dia[k] = { src, cap }; else delete dia[k];
+    diaMsg(''); set({ dia }, 'dia-' + k);
+  };
+  $('#dia-src').oninput = $('#dia-cap').oninput = () => { clearTimeout(wait); wait = setTimeout(put, 500); };
+  $('#dia-at').onchange = () => { diaMsg(''); fillDia(); (host($('#dia-at').value)?.closest('.pj,.case'))?.scrollIntoView({ behavior: 'smooth' }); };
+  for (const [t, src] of Object.entries(TPL)) {
+    const b = document.createElement('button'); b.textContent = t;
+    b.onclick = () => { if ($('#dia-src').value.trim() && !confirm('지금 글을 이 틀로 바꿀까요?')) return; $('#dia-src').value = src; put(); };
+    box.querySelector('.seg').append(b);
+  }
+  $('#dia-del').onclick = () => { $('#dia-src').value = $('#dia-cap').value = ''; put(); };
+}
+function fillDia() {
+  const at = $('#dia-at'); if (!at?.value) return;
+  const d = state.dia[at.value] || { src: '', cap: '' };
+  if (document.activeElement !== $('#dia-src')) $('#dia-src').value = d.src;
+  if (document.activeElement !== $('#dia-cap')) $('#dia-cap').value = d.cap || '';
+  $('#dia-del').disabled = !d.src;
+  for (const o of at.options) o.textContent = o.dataset.t + (state.dia[o.value] ? ' ●' : '');
 }
 function buildPanel() {
   const panel = $('#panel');
@@ -272,7 +410,7 @@ function buildPanel() {
       if (f.o) {
         const seg = document.createElement('div'); seg.className = 'seg'; seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', f.t);
         for (const [v, t] of Object.entries(f.o)) {
-          const b = document.createElement('button'); b.textContent = t; b.dataset.k = f.k; b.dataset.v = v;
+          const b = document.createElement('button'); b.textContent = t; b.dataset.k = f.k; b.dataset.v = v; if (f.font) b.style.fontFamily = family(v);
           b.onclick = () => set({ [f.k]: v }); seg.append(b);
         }
         row.append(seg);
@@ -286,6 +424,7 @@ function buildPanel() {
     }
     if (g.order) { const p = document.createElement('span'); p.textContent = '보여주는 순서'; const o = document.createElement('ol'); o.id = 'order'; o.className = 'ord'; d.append(p, o); }
     panel.append(d);
+    if (g.dia) buildDia(d);
   }
 }
 function openGroup(id) {
@@ -300,7 +439,7 @@ function fit() {
   Object.assign(frameEl.style, { width: width + 'px', height: h / z + 'px', transform: `scale(${z})` });
   Object.assign($('#fit').style, { width: width * z + 'px', height: h + 'px' });
 }
-const AREA = [['header .meta dd:nth-of-type(2)', 'title'], ['header .meta', 'meta'], ['header', 'title'], ['.res', 'result'], ['.cmp,.nums,.ref', 'chart'], ['h4', 'skill'], ['.dot', 'list'], ['.solve', 'body']];
+const AREA = [['.dia', 'dia'], ['header .meta dd:nth-of-type(2)', 'title'], ['header .meta', 'meta'], ['header', 'title'], ['.res', 'result'], ['.cmp,.nums,.ref', 'chart'], ['h4', 'skill'], ['.dot', 'list'], ['.solve', 'body']];
 const TEXT = 'h3,h4,.meta dd,.result,.cmp dt,.nums dt,.nums dd,.ref,.three dt,.three dd,.dot li';
 function setEdit(on) {
   for (const t of frame.querySelectorAll(`.pj :is(${TEXT}),.toc .name,.toc .role,.toc .ct a,.toc nav>p,.toc nav>ol>li>a`)) on ? t.setAttribute('contenteditable', 'plaintext-only') : t.removeAttribute('contenteditable');
@@ -312,12 +451,12 @@ frameEl.addEventListener('load', () => {
   const st = frame.createElement('style');
   st.textContent = '[data-st]{outline:1px dashed #8a877e;outline-offset:4px;cursor:pointer}[contenteditable]{cursor:text}[contenteditable]:hover{background:rgba(0,0,0,.05)}[contenteditable]:focus{outline:2px solid #1b1a18;outline-offset:3px}';
   frame.head.append(st);
-  const find = (t) => { const q = t.closest?.('.toc .id,.toc nav'); if (q) return [q, q.matches('.id') ? 'person' : 'toc']; if (t.closest?.('.toc')) return [t.closest('.toc .in') || t, 'side']; const d = t.closest?.('.doc-t,h2,.tl .t,.tl .axis'); if (d) return [d, 'doc']; const p = t.closest?.('.pj'); if (!p) return null; for (const [s, g] of AREA) { const e = t.closest(s); if (e && p.contains(e)) return [e, g]; } return [p, 'all']; };
+  const find = (t) => { const q = t.closest?.('.toc .id,.toc nav'); if (q) return [q, q.matches('.id') ? 'person' : 'toc']; if (t.closest?.('.toc')) return [t.closest('.toc .in') || t, 'side']; const d = t.closest?.('.doc-t,h2,.tl .t,.tl .axis'); if (d) return [d, 'doc']; const m = t.closest?.('.dia'); if (m) return [m, 'dia']; const p = t.closest?.('.pj'); if (!p) return null; for (const [s, g] of AREA) { const e = t.closest(s); if (e && p.contains(e)) return [e, g]; } return [p, 'all']; };
   let hot = null;
   frame.addEventListener('pointerover', (e) => { hot?.removeAttribute('data-st'); hot = null; if ($('#edit').checked) return; const f = find(e.target); if (f && f[1] !== 'all') { hot = f[0]; hot.setAttribute('data-st', ''); } });
   frame.addEventListener('click', (e) => {
     const link = e.target.closest?.('a'); if (link && $('#edit').checked) e.preventDefault(); else if (link && !(link.getAttribute('href') || '').startsWith('#')) e.preventDefault();
-    const f = find(e.target); if (f) openGroup(f[1]);
+    const f = find(e.target); if (f) { const m = f[0].dataset?.dia; if (m) { $('#dia-at').value = m; fillDia(); } openGroup(f[1]); }
   });
   // 글을 고치는 동안에는 형광펜의 자동 해제가 선택을 풀지 않게 한다
   frame.defaultView.addEventListener('pointerup', (e) => { if ($('#edit').checked && e.target.closest?.('[contenteditable]')) e.stopImmediatePropagation(); }, true);
@@ -329,6 +468,9 @@ frameEl.addEventListener('load', () => {
     if (h) { const t = frame.querySelector(`.tl a[href="#${h.closest('.pj').id}"] .t>span`); if (t) t.textContent = h.textContent; const l = frame.querySelector(`.toc ol ol a[href="#${h.closest('.pj').id}"]`); if (l) l.textContent = h.textContent; }
   });
   $('#jump').replaceChildren(new Option('맨 위 (사이드바)', ''), ...[...frame.querySelectorAll('.pj')].map((p) => new Option(p.querySelector('h3').textContent, p.id)));
+  const spot = (v, t) => { const o = new Option(t, v); o.dataset.t = t; return o; };
+  $('#dia-at').replaceChildren(...[...frame.querySelectorAll('.pj')].map((p) => spot(p.id, p.querySelector('h3').textContent)), ...[...frame.querySelectorAll('.case')].map((c, i) => spot('case' + (i + 1), c.querySelector('h3').textContent)));
+  drawn.clear();
   $('#edit').checked = false; textDirty = htmlDirty = false; person = tocNav = null;
   paint(); fit();
 });
@@ -352,8 +494,10 @@ async function write(root, path, text) {
   await w.write(text); await w.close();
 }
 $('#save').onclick = async () => {
-  const css = toCss(state);
+  say('저장하는 중입니다.');
   try {
+    await drawing;
+    const css = toCss(state);
     if (!window.showDirectoryPicker) {
       download('project.css', css); if (textDirty || htmlDirty) download(PAGE, await pageHtml());
       say('이 브라우저는 폴더에 바로 저장할 수 없어 파일로 내려받았습니다. project.css는 resume/assets 폴더에, career-juice.html은 resume 폴더에 넣어 주세요.', true); return;
@@ -374,7 +518,7 @@ $('#save').onclick = async () => {
   }
 };
 $('#undo').onclick = () => { state = past.pop(); lastKey = ''; paint(); };
-$('#reset').onclick = () => set({ ...START });
+$('#reset').onclick = () => { set({ ...START, dia: state.dia }); };
 $('#jump').onchange = (e) => (frame.getElementById(e.target.value) || frame.body).scrollIntoView({ behavior: 'smooth' });
 $('#edit').onchange = (e) => setEdit(e.target.checked);
 for (const b of document.querySelectorAll('#view button')) b.onclick = () => { width = +b.dataset.w; for (const x of document.querySelectorAll('#view button')) x.setAttribute('aria-pressed', String(x === b)); fit(); };
@@ -383,14 +527,18 @@ addEventListener('beforeunload', (e) => { if (dirty()) e.preventDefault(); });
 
 let draft = null;
 try { draft = JSON.parse(localStorage.getItem(KEY)); } catch {}
+const all = document.createElement('style'); all.textContent = Object.keys(FONTS).map((k) => faces(k, '')).join('\n'); document.head.append(all);
 buildPanel(); paint(); fit();
 (async () => {
-  const read = (t) => { try { return { ...BASE, ...JSON.parse(t) }; } catch { return null; } };
+  const read = (t) => { try { const v = { ...BASE, ...JSON.parse(t) }; if (!v.order.includes('dia')) v.order = v.order.flatMap((k) => k === 'chart' ? [k, 'dia'] : [k]); return v; } catch { return null; } };
   let file = null;
   try { const m = (await (await fetch(CSS, { cache: 'no-store' })).text()).match(/\/\*studio:(.*?)\*\//); file = m && read(m[1]); } catch {}
   state = file || { ...START }; saved = JSON.stringify(state);
+  const fixOrder = (v) => { if (v.order && !v.order.includes('dia')) v.order = v.order.flatMap((k) => k === 'chart' ? [k, 'dia'] : [k]); return v; };
+  if (draft) fixOrder(draft.state || draft);
+  ready = true;
   // 저장하지 않은 설정이 있으면 불러오되, 그사이 파일에서 바뀐 값은 파일을 따른다
-  const old = draft?.state ? { base: draft.base ? { ...BASE, ...JSON.parse(draft.base) } : BASE, state: { ...BASE, ...draft.state } } : { base: BASE, state: { ...BASE, ...draft } };
+  const old = draft?.state ? { base: draft.base ? fixOrder({ ...BASE, ...JSON.parse(draft.base) }) : BASE, state: { ...BASE, ...draft.state } } : { base: BASE, state: { ...BASE, ...draft } };
   const mine = { ...state };
   for (const k of Object.keys(BASE)) if (JSON.stringify(old.state[k]) !== JSON.stringify(old.base[k])) mine[k] = old.state[k];
   if (JSON.stringify(mine) !== saved) { past.push(state); state = mine; say('저장하지 않은 지난 설정을 불러왔습니다. 되돌리기를 누르면 저장된 모양으로 돌아갑니다.'); }
