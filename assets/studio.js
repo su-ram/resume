@@ -69,7 +69,8 @@ const GROUPS = [
   { id: 'body', t: '상황·행동·구현·결과', f: [pick('label', '라벨', ON), range('body', '글자 크기', 13, 20, .5), pick('endW', '결과 줄', { normal: '보통', bold: '굵게' }), range('lh', '줄 간격', 1.3, 2.2, .05, ''), range('gapRow', '줄 사이', 0, 24, 1), ...align('body', (s) => s.bodyDir === 'row' && s.label === 'on')] },
 ];
 
-const diaCss = (s) => `body.j main .dia{margin:20px 0 4px;overflow-x:auto;text-align:${{ l: 'left', c: 'center', r: 'right' }[s.diaH]}}
+const diaCss = (s) => `body.j main .solve>div{min-width:0}
+body.j main .dia{margin:20px 0 4px;overflow-x:auto;text-align:${{ l: 'left', c: 'center', r: 'right' }[s.diaH]}}
 body.j main .dia svg{display:inline-block;width:${s.diaW}%;height:auto;vertical-align:top}
 body.j main .dia svg,body.j main .dia svg *{font-family:var(--type)!important}
 body.j main .dia figcaption{margin-top:8px;font-size:13.5px;color:var(--mute)}
@@ -193,7 +194,7 @@ function toCss(s, base = '../') {
   if (s.before === 'hatch') add(' .cmp i:not(.now)::before', 'background:repeating-linear-gradient(135deg,#8a877e 0 1px,transparent 1px 5px);border-color:#2b2b2b');
   if (s.before === 'line') add(' .cmp i:not(.now)::before', 'background:none;border-color:#2b2b2b');
   add('>div>.solve', `gap:${s.gapSkill}px;margin-top:0`);
-  if (n('skill') > 1) add('>div>.solve', `margin-top:${s.gapSkill}px`);
+  if (n('skill') > 1) add('>div>.dia~.solve', `margin-top:${s.gapSkill}px`);
   add(' h4', `font-size:${s.skill}px;font-weight:700`);
   if (s.mark !== 'none') add(' h4::before', `content:"${s.mark} ";color:#8a877e${s.mark === '■' ? ';font-size:.6em;vertical-align:.2em' : ''}`);
   add(' .three', `gap:${s.gapRow}px`);
@@ -312,7 +313,7 @@ const TPL = {
 // 기술 사례는 읽는 순서가 같도록 자리를 정해 둔다: 도식은 '원인 분석', 수도 코드는 '결정'
 const host = (k) => k.startsWith('case') ? frame.querySelector(`#${k} .skill:nth-child(2)`) : frame.querySelector(`#${k}>div`);
 let drawing = Promise.resolve(), seq = 0;
-const drawn = new Map(), look = () => `${state.font}|${state.diaText}|${state.diaLook}`;
+const drawn = new Map(), look = () => `2|${state.font}|${state.diaText}|${state.diaLook}`;
 function syncDia() {
   for (const f of frame.querySelectorAll('.dia')) if (!state.dia[f.dataset.dia]) { f.remove(); drawn.delete(f.dataset.dia); htmlDirty = true; }
   for (const [k, d] of Object.entries(state.dia)) {
@@ -336,7 +337,7 @@ async function drawOne(k, d, key) {
   const fill = state.diaLook === 'fill', id = `dia-${k}-${++seq}`;
   try {
     await Promise.all([document.fonts.load(`14px ${family(state.font).split(',')[0]}`, '가A'), document.fonts.load(`14px "Nanum Gothic Coding"`, '가')]);
-    mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: 'base', fontFamily: family(state.font), fontSize: state.diaText, htmlLabels: false, flowchart: { htmlLabels: false }, themeVariables: { fontFamily: family(state.font), fontSize: state.diaText + 'px', background: '#f8f7f3', mainBkg: fill ? '#ebe8df' : '#f8f7f3', primaryColor: fill ? '#ebe8df' : '#f8f7f3', primaryTextColor: '#1b1a18', primaryBorderColor: '#1b1a18', secondaryColor: '#ebe8df', tertiaryColor: '#f8f7f3', lineColor: '#1b1a18', textColor: '#1b1a18', titleColor: '#1b1a18', clusterBkg: fill ? '#f3f1ea' : 'transparent', clusterBorder: '#a9a59a', edgeLabelBackground: '#f8f7f3', actorBkg: fill ? '#ebe8df' : '#f8f7f3', actorBorder: '#1b1a18', noteBkgColor: '#ebe8df', noteBorderColor: '#a9a59a' } });
+    mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: 'base', fontFamily: family(state.font), fontSize: state.diaText, htmlLabels: false, flowchart: { htmlLabels: false, wrappingWidth: 320 }, sequence: { mirrorActors: false }, themeVariables: { fontFamily: family(state.font), fontSize: state.diaText + 'px', background: '#f8f7f3', mainBkg: fill ? '#ebe8df' : '#f8f7f3', primaryColor: fill ? '#ebe8df' : '#f8f7f3', primaryTextColor: '#1b1a18', primaryBorderColor: '#1b1a18', secondaryColor: '#ebe8df', tertiaryColor: '#f8f7f3', lineColor: '#1b1a18', textColor: '#1b1a18', titleColor: '#1b1a18', clusterBkg: fill ? '#f3f1ea' : 'transparent', clusterBorder: '#a9a59a', edgeLabelBackground: '#f8f7f3', actorBkg: fill ? '#ebe8df' : '#f8f7f3', actorBorder: '#1b1a18', noteBkgColor: '#ebe8df', noteBorderColor: '#a9a59a' } });
     const { svg } = await mermaid.render(id, d.src);
     let f = frame.querySelector(`.dia[data-dia="${k}"]`);
     if (!f) {
