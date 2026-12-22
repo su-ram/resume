@@ -19,7 +19,7 @@ const BASE = {
   resDir: 'col', resH: 'l', resV: 't', chartH: 'l', chartV: 't',
   itemDir: 'col', itemH: 'l', itemV: 't', headW: 230,
   bodyDir: 'row', bodyH: 'l', bodyV: 't', listDir: 'col', listH: 'l', listV: 't',
-  font: 'type', ls: 0,
+  font: 'type', ls: 0, padL: 0, headGap: 18,
   dia: {}, diaW: 100, diaH: 'c', diaText: 14, diaLook: 'line',
 };
 // 글꼴 10가지. 파일은 fonts/pick에 있고, 고른 글꼴만 저장된 페이지가 불러온다. bold가 없으면 브라우저가 굵기를 만든다
@@ -38,7 +38,7 @@ const FONTS = {
 const family = (k) => [...FONTS[k][1].map(([f]) => `"pick-${f}"`), ...(k === 'type' ? ['"Courier Prime"'] : []), '"Nanum Gothic Coding"', 'monospace'].join(',');
 const faces = (k, base) => FONTS[k][1].flatMap(([f, bold]) => (bold ? [400, 700] : [400]).map((w) => `@font-face{font-family:"pick-${f}";src:url(${base}fonts/pick/${f}-${w}.woff2) format("woff2");font-weight:${w};font-display:swap}`)).join('\n');
 // 지금 쓰는 모양. '처음 모양으로'를 누르면 여기로 돌아온다 (BASE는 스타일 파일의 원래 값이라 바꾸지 않는다)
-const START = { ...BASE, name: 16, metaDir: 'half', metaH: 'r', metaV: 't' };
+const START = { ...BASE, name: 16, metaDir: 'half', metaH: 'r', metaV: 't', padL: 28, headGap: 22 };
 const PRESET = {
   '기본': {},
   '촘촘하게': { gapProj: 52, gapSkill: 22, gapRow: 3, lh: 1.6, body: 14.5, title: 19, result: 15, skill: 15.5, barH: 11 },
@@ -60,7 +60,7 @@ const GROUPS = [
   { id: 'person', t: '인적사항', f: [range('name', '이름 크기', 15, 36, .5), pick('job', '직무', ON), pick('contact', '연락처', ON), range('ct', '연락처 크기', 10, 16, .5), ...align('person')] },
   { id: 'toc', t: '목차', f: [pick('tocHead', "'목차' 글자", ON), range('toc', '글자 크기', 11, 18, .5), range('tocGap', '항목 사이', 2, 30, 1), pick('tocMark', '지금 위치', { bold: '굵게', under: '밑줄', bar: '왼쪽 선', none: '진하게만' }), pick('tocSub', '프로젝트 이름', ON), ...align('toc')] },
   { id: 'doc', t: '문서 제목·대항목·간트차트', f: [pick('docH', '문서 제목', HA), pick('headH', '대항목', HA), pick('ganttH', '간트 프로젝트명', HA)] },
-  { id: 'all', t: '전체 배치', f: [range('w', '전체 폭', 760, 1280, 20), range('gapProj', '프로젝트 사이', 24, 160, 4), pick('rule', '사이 구분선', { off: '없음', on: '가는 선' })], order: true },
+  { id: 'all', t: '전체 배치', f: [range('w', '전체 폭', 760, 1280, 20), range('gapProj', '프로젝트 사이', 24, 160, 4), pick('rule', '사이 구분선', { off: '없음', on: '가는 선' }), range('padL', '본문 들여쓰기', 0, 80, 2), range('headGap', '제목과 본문', 6, 60, 2)], order: true },
   { id: 'title', t: '프로젝트명과 기간', f: [range('title', '글자 크기', 15, 30, .5), pick('titleW', '굵기', { bold: '굵게', normal: '보통' }), pick('date', '기간 배치', { below: '세로로', right: '가로로' }), ...align('title', (s) => s.date === 'right', false)] },
   { id: 'meta', t: '과제·기술·역할', f: [pick('tag', '과제·기술', { box: '상자', line: '한 줄', off: '숨기기' }), pick('role', '역할', ON), pick('metaDir', '배치', { half: '반반', row: '가로로', col: '세로로' }), ...align('meta', (s) => s.metaDir !== 'col', false)] },
   { id: 'result', t: '성과 문구', f: [range('result', '글자 크기', 14, 28, .5), pick('resultW', '굵기', { normal: '보통', bold: '굵게' }), pick('resultStyle', '모양', { bar: '왼쪽 선', plain: '글자만', under: '밑줄', fill: '바탕색' }), ...align('res')] },
@@ -173,6 +173,9 @@ function toCss(s, base = '../') {
   out.push(`@media screen{${p}{padding:${Math.round(s.gapProj * .55)}px 0 ${Math.round(s.gapProj * .45)}px}}`);
   if (s.rule === 'on') out.push(`${p}+.pj.one{border-top:1px solid var(--line)}`);
   add('>div', 'display:flex;flex-direction:column');
+  // 제목 영역(프로젝트명·기간·역할·기술)과 본문 영역을 나눈다. 좁은 화면에서는 들여쓰기를 줄인다
+  add('>header', `margin-bottom:${s.headGap}px`);
+  if (s.padL) { add('>div', `padding-left:${Math.min(12, s.padL)}px`); out.push(`@media (min-width:761px){${p}>div{padding-left:${s.padL}px}}`); }
   const n = (k) => s.order.indexOf(k) + 1;
   add('>div>.res', `order:${n('result')}`);
   add(' .result', 'margin-top:4px');

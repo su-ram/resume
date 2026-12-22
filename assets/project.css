@@ -1,5 +1,5 @@
 /* 프로젝트 컴포넌트 디자인. studio에서 저장하면 이 파일이 통째로 바뀐다 */
-/*studio:{"w":1020,"gapProj":80,"gapSkill":34,"rule":"on","order":["result","skill","chart","dia"],"title":20,"titleW":"bold","date":"right","tag":"box","role":"on","result":16,"resultW":"normal","resultStyle":"plain","chart":"on","cols":"2","barH":13,"before":"hatch","skill":16.5,"mark":"*","label":"off","body":15,"lh":1.75,"gapRow":6,"idPos":"right","tocPos":"left","first":"id","sideW":176,"sideGap":36,"sideTop":184,"stick":"on","sideLine":"off","name":15,"job":"on","contact":"off","ct":12,"tocHead":"on","toc":12,"tocGap":12,"tocMark":"bold","tocSub":"off","personDir":"col","personH":"l","personV":"t","tocDir":"col","tocH":"l","tocV":"t","docH":"c","headH":"l","ganttH":"l","titleH":"l","titleV":"m","metaDir":"half","metaH":"r","metaV":"t","resDir":"col","resH":"l","resV":"t","chartH":"l","chartV":"t","itemDir":"col","itemH":"l","itemV":"t","headW":230,"bodyDir":"row","bodyH":"l","bodyV":"t","listDir":"col","listH":"l","listV":"t","font":"type","ls":0,"dia":{},"diaW":100,"diaH":"c","diaText":14,"diaLook":"line"}*/
+/*studio:{"w":1020,"gapProj":80,"gapSkill":34,"rule":"on","order":["result","skill","chart","dia"],"title":20,"titleW":"bold","date":"right","tag":"box","role":"on","result":16,"resultW":"normal","resultStyle":"plain","chart":"on","cols":"2","barH":13,"before":"hatch","skill":16.5,"mark":"*","label":"off","body":15,"lh":1.75,"gapRow":6,"idPos":"right","tocPos":"left","first":"id","sideW":176,"sideGap":36,"sideTop":184,"stick":"on","sideLine":"off","name":15,"job":"on","contact":"off","ct":12,"tocHead":"on","toc":12,"tocGap":12,"tocMark":"bold","tocSub":"off","personDir":"col","personH":"l","personV":"t","tocDir":"col","tocH":"l","tocV":"t","docH":"c","headH":"l","ganttH":"l","titleH":"l","titleV":"m","metaDir":"half","metaH":"r","metaV":"t","resDir":"col","resH":"l","resV":"t","chartH":"l","chartV":"t","itemDir":"col","itemH":"l","itemV":"t","headW":230,"bodyDir":"row","bodyH":"l","bodyV":"t","listDir":"col","listH":"l","listV":"t","font":"type","ls":0,"padL":28,"headGap":22,"dia":{},"diaW":100,"diaH":"c","diaText":14,"diaLook":"line"}*/
 body.j .nav,body.j .desk{max-width:1020px}
 @media screen and (min-width:1240px){body.j .nav,body.j .desk{max-width:min(1020px,calc(100vw - 472px))}}
 @media screen and (min-width:1240px){
@@ -18,6 +18,9 @@ body.j main .toc .ct{display:none}
 @media screen{body.j main .pj.one{padding:44px 0 36px}}
 body.j main .pj.one+.pj.one{border-top:1px solid var(--line)}
 body.j main .pj.one>div{display:flex;flex-direction:column}
+body.j main .pj.one>header{margin-bottom:22px}
+body.j main .pj.one>div{padding-left:12px}
+@media (min-width:761px){body.j main .pj.one>div{padding-left:28px}}
 body.j main .pj.one>div>.res{order:1}
 body.j main .pj.one .result{margin-top:4px}
 body.j main .pj.one>div>.cmp,body.j main .pj.one>div>.nums,body.j main .pj.one>div>.ref{order:3}
