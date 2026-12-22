@@ -59,6 +59,16 @@ body.j{font-size:15px;line-height:1.75;padding:0 28px 96px}
 .j .pull{font-size:19px;}
 .j .no{color:var(--accent);font-weight:700}
 .j .ex{margin-top:16px}
+.j .lead{margin-top:16px;color:var(--mute)}
+.j .again{margin:20px 0 0;font-weight:700;color:var(--ink)}
+/* 방안 비교 표: 고른 방안만 진하게, 왼쪽에 표시 */
+.j .vs{width:100%;margin-top:10px;border-collapse:collapse;font-size:15px;line-height:1.7}
+.j .vs th,.j .vs td{padding:8px 0;text-align:left;vertical-align:top;font-weight:400;border-bottom:1px solid var(--line)}
+.j .vs tr:first-child>*{border-top:1px solid var(--line)}
+.j .vs tbody th{width:36%;padding-right:20px}
+.j .vs .pick>*{color:var(--ink);font-weight:700}
+.j .vs .pick th::before{content:"✓ "}
+.j .vs thead{display:table-header-group}
 .j .skill .three>div:last-child:not(.fin) dd{color:var(--body)}
 .j pre{font-family:var(--mono);background:#efede6}
 @media (max-width:1239px){

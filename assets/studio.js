@@ -19,7 +19,7 @@ const BASE = {
   itemDir: 'col', itemH: 'l', itemV: 't', headW: 230,
   bodyDir: 'row', bodyH: 'l', bodyV: 't', listDir: 'col', listH: 'l', listV: 't',
   font: 'type', ls: 0, padL: 0, headGap: 18, jobS: 13.5, sideF: 13,
-  dia: {}, diaW: 100, diaH: 'c', diaText: 14, diaLook: 'line',
+  code: {}, dia: {}, diaW: 100, diaH: 'c', diaText: 14, diaLook: 'line',
 };
 // 글꼴 10가지. 파일은 fonts/pick에 있고, 고른 글꼴만 저장된 페이지가 불러온다. bold가 없으면 브라우저가 굵기를 만든다
 const FONTS = {
@@ -64,6 +64,7 @@ const GROUPS = [
   { id: 'meta', t: '과제·기술·역할', f: [pick('tag', '과제·기술', { box: '상자', line: '한 줄', off: '숨기기' }), pick('role', '역할', ON), pick('metaDir', '배치', { half: '반반', row: '가로로', col: '세로로' }), ...align('meta', (s) => s.metaDir !== 'col', false)] },
   { id: 'chart', t: '그래프와 수치', f: [pick('chart', '표시', ON), pick('cols', '배치', { 1: '세로로', 2: '가로로' }), range('barH', '막대 두께', 6, 26, 1), pick('before', '이전 막대', { light: '연한 색', hatch: '빗금', line: '테두리만' }), ...align('chart', (s) => s.cols === '2', false)] },
   { id: 'dia', t: '도식', f: [range('diaW', '폭', 40, 100, 5, '%'), pick('diaH', '가로 정렬', HA), range('diaText', '글자 크기', 11, 20, 1), pick('diaLook', '상자', { line: '테두리', fill: '연한 바탕' })], dia: true },
+  { id: 'code', t: '수도 코드', f: [], code: true },
   { id: 'skill', t: '하위 항목 제목', f: [range('skill', '글자 크기', 13, 24, .5), pick('mark', '앞 기호', { none: '없음', '#': '#', '*': '*', '›': '›', '■': '■' }), range('gapSkill', '항목 사이', 10, 80, 2), ...align('item'), { ...range('headW', '제목 칸 폭', 120, 380, 10), need: (s) => s.itemDir === 'row' }] },
   { id: 'body', t: '상황·행동·구현·결과', f: [pick('label', '라벨', ON), range('body', '글자 크기', 13, 20, .5), pick('endW', '결과 줄', { normal: '보통', bold: '굵게' }), range('lh', '줄 간격', 1.3, 2.2, .05, ''), range('gapRow', '줄 사이', 0, 24, 1), ...align('body', (s) => s.bodyDir === 'row' && s.label === 'on')] },
 ];
@@ -131,7 +132,7 @@ function alignCss(s, p, t, add) {
   if (s.cols === '2' && on('chartV')) q(' .cmp, .nums', `align-items:${V[s.chartV]}`);
   // 항목 제목과 내용
   if (on('itemH')) add(' .solve h4', `text-align:${T[s.itemH]}`);
-  if (s.itemDir === 'row') { q(' .solve>div', `display:grid;grid-template-columns:${s.headW}px 1fr;gap:20px;align-items:${V[s.itemV]}`); q(' .solve .three,>div>.solve .dot', 'margin-top:0'); q(' .solve .cmp, .solve .nums, .solve .ref, .solve .ex', 'grid-column:2;margin-top:0;min-width:0'); q(' .solve .dot li:first-child', 'margin-top:0'); }
+  if (s.itemDir === 'row') { q(' .solve>div', `display:grid;grid-template-columns:${s.headW}px 1fr;gap:20px;align-items:${V[s.itemV]}`); q(' .solve .three,>div>.solve .dot', 'margin-top:0'); q(' .solve .cmp, .solve .nums, .solve .ref, .solve .ex, .solve .vs, .solve .again, .solve .ex~.three, .solve .dia', 'grid-column:2;margin-top:0;min-width:0'); q(' .solve .dot li:first-child', 'margin-top:0'); }
   // 상황·행동·결과
   if (on('bodyH')) add(' .three dd', `text-align:${T[s.bodyH]}`);
   if (s.bodyDir === 'col') { add(' .three>div', 'grid-template-columns:1fr;gap:0'); if (on('bodyH')) add(' .three dt', `text-align:${T[s.bodyH]}`); }
@@ -196,7 +197,7 @@ function toCss(s, base = '../') {
   add(' h4', `font-size:${s.skill}px;font-weight:700`);
   if (s.mark !== 'none') add(' h4::before', `content:"${s.mark} ";color:#8a877e${s.mark === '■' ? ';font-size:.6em;vertical-align:.2em' : ''}`);
   add(' .three', `gap:${s.gapRow}px`);
-  add(' .three dd, .dot li', `font-size:${s.body}px;line-height:${s.lh}`);
+  add(' .three dd, .dot li, .vs th, .vs td', `font-size:${s.body}px;line-height:${s.lh}`);
   add(' .three dt', `font-size:${s.body - 1}px;line-height:${(s.lh * s.body / (s.body - 1)).toFixed(3)}`);
   if (s.endW === 'bold') add(' .skill .three>.fin dd', 'font-weight:700');
   if (s.label === 'off') { add(' .three dt', 'display:none'); add(' .three>div', 'grid-template-columns:1fr'); }
@@ -235,7 +236,7 @@ function paint() {
     let el = frame.getElementById('studio-live');
     if (!el) { el = frame.createElement('style'); el.id = 'studio-live'; frame.head.append(el); frame.querySelector(`link[href$="${CSS}"]`)?.setAttribute('media', 'not all'); }
     el.textContent = toCss(state, '');
-    syncDia();
+    syncDia(); syncCode();
   }
   for (const el of document.querySelectorAll('[data-k]')) {
     const v = state[el.dataset.k];
@@ -244,7 +245,7 @@ function paint() {
     const f = FIELD[el.dataset.k];
     if (f?.need) { el.disabled = !f.need(state); el.closest('.f').title = el.disabled ? '가로로 배치했을 때 쓸 수 있습니다' : ''; }
   }
-  drawOrder(); fillDia();
+  drawOrder(); fillDia(); fillCode();
   $('#undo').disabled = !past.length;
   try { localStorage.setItem(KEY, JSON.stringify({ base: saved, state })); } catch {}
 }
@@ -308,7 +309,8 @@ const TPL = {
   CHILD { int id PK
     int parent_id FK }`,
 };
-const host = (k) => frame.querySelector(`#${k}>div`);
+// 기술 사례는 읽는 순서가 같도록 자리를 정해 둔다: 도식은 '원인 분석', 수도 코드는 '결정'
+const host = (k) => k.startsWith('case') ? frame.querySelector(`#${k} .skill:nth-child(2)`) : frame.querySelector(`#${k}>div`);
 let drawing = Promise.resolve(), seq = 0;
 const drawn = new Map(), look = () => `${state.font}|${state.diaText}|${state.diaLook}`;
 function syncDia() {
@@ -340,7 +342,7 @@ async function drawOne(k, d, key) {
     if (!f) {
       f = frame.createElement('figure'); f.className = 'dia'; f.dataset.dia = k;
       const h = host(k); if (!h) return;
-      h.insertBefore(f, h.querySelector('.solve'));
+      h.insertBefore(f, h.querySelector(':scope>.solve'));
     }
     f.innerHTML = svg; f.dataset.src = d.src; f.dataset.look = look(); caption(f, d.cap); htmlDirty = true;
     if (k === $('#dia-at')?.value) diaMsg('');
@@ -350,6 +352,44 @@ async function drawOne(k, d, key) {
   }
 }
 const diaMsg = (t) => { $('#dia-err').textContent = t; };
+// '## 제목'으로 시작하는 줄마다 코드 상자를 하나씩 만든다
+const blocks = (src) => { const o = []; for (const l of src.replace(/\r/g, '').split('\n')) { if (/^##\s+/.test(l)) o.push({ cap: l.replace(/^##\s+/, '').trim(), t: [] }); else { if (!o.length) o.push({ cap: '', t: [] }); o.at(-1).t.push(l); } } return o.map((b) => ({ cap: b.cap, t: b.t.join('\n').replace(/^\n+|\s+$/g, '') })).filter((b) => b.t || b.cap); };
+function syncCode() {
+  for (const e of frame.querySelectorAll('.ex[data-code]')) if (!state.code[e.dataset.code]) { e.remove(); htmlDirty = true; }
+  for (const [k, src] of Object.entries(state.code)) {
+    const h = frame.querySelector(`#${k} .skill:last-child`); if (!h) continue;
+    let e = h.querySelector('.ex[data-code]');
+    if (e?.dataset.src === src) continue;
+    if (!e) { e = frame.createElement('div'); e.className = 'ex'; e.dataset.code = k; (h.querySelector('.ex') || h.querySelector('.three')).after(e); }
+    e.dataset.src = src;
+    const c = frame.createElement('div'); c.className = 'code';
+    for (const b of blocks(src)) {
+      const w = frame.createElement('div');
+      if (b.cap) { const p = frame.createElement('p'); p.className = 'cap'; p.textContent = b.cap; w.append(p); }
+      const pre = frame.createElement('pre'); pre.tabIndex = 0; pre.textContent = b.t; w.append(pre); c.append(w);
+    }
+    e.replaceChildren(c); htmlDirty = true;
+  }
+}
+function buildCode(d) {
+  const box = document.createElement('div'); box.className = 'dia-ed';
+  box.innerHTML = `<label for="code-at">넣을 곳</label><select id="code-at"></select>
+<label for="code-src">수도 코드</label><textarea id="code-src" rows="12" spellcheck="false" placeholder="여기에 수도 코드를 붙여 넣으세요&#10;&#10;## 이전&#10;...&#10;## 이후&#10;..."></textarea>
+<p class="tip">'## 제목'으로 시작하는 줄을 쓰면 상자가 나뉩니다. 실제 테이블·컬럼명은 넣지 마세요.</p>
+<button id="code-del">이 코드 지우기</button>`;
+  d.append(box);
+  let wait = 0;
+  const put = () => { const k = $('#code-at').value, src = $('#code-src').value.replace(/\s+$/, ''), code = { ...state.code }; if (src.trim()) code[k] = src; else delete code[k]; set({ code }, 'code-' + k); };
+  $('#code-src').oninput = () => { clearTimeout(wait); wait = setTimeout(put, 400); };
+  $('#code-at').onchange = () => { fillCode(); frame.querySelector(`#${$('#code-at').value} .skill:last-child`)?.scrollIntoView({ behavior: 'smooth' }); };
+  $('#code-del').onclick = () => { $('#code-src').value = ''; put(); };
+}
+function fillCode() {
+  const at = $('#code-at'); if (!at?.value) return;
+  if (document.activeElement !== $('#code-src')) $('#code-src').value = state.code[at.value] || '';
+  $('#code-del').disabled = !state.code[at.value];
+  for (const o of at.options) o.textContent = o.dataset.t + (state.code[o.value] ? ' ●' : '');
+}
 function buildDia(d) {
   const box = document.createElement('div'); box.className = 'dia-ed';
   box.innerHTML = `<label for="dia-at">넣을 곳</label><select id="dia-at"></select>
@@ -418,6 +458,7 @@ function buildPanel() {
     if (g.order) { const p = document.createElement('span'); p.textContent = '보여주는 순서'; const o = document.createElement('ol'); o.id = 'order'; o.className = 'ord'; d.append(p, o); }
     panel.append(d);
     if (g.dia) buildDia(d);
+    if (g.code) buildCode(d);
   }
 }
 function openGroup(id) {
@@ -432,8 +473,8 @@ function fit() {
   Object.assign(frameEl.style, { width: width + 'px', height: h / z + 'px', transform: `scale(${z})` });
   Object.assign($('#fit').style, { width: width * z + 'px', height: h + 'px' });
 }
-const AREA = [['.dia', 'dia'], ['header .meta dd:nth-of-type(2)', 'title'], ['header .meta', 'meta'], ['header', 'title'], ['.cmp,.nums,.ref', 'chart'], ['h4', 'skill'], ['.solve', 'body']];
-const TEXT = 'h3,h4,.meta dd,.cmp dt,.nums dt,.nums dd,.ref,.three dt,.three dd,.dot li';
+const AREA = [['.dia', 'dia'], ['.ex', 'code'], ['header .meta dd:nth-of-type(2)', 'title'], ['header .meta', 'meta'], ['header', 'title'], ['.cmp,.nums,.ref', 'chart'], ['h4', 'skill'], ['.solve', 'body']];
+const TEXT = 'h3,h4,.meta dd,.cmp dt,.nums dt,.nums dd,.ref,.three dt,.three dd,.dot li,.vs tbody th,.vs td,.again,.ex:not([data-code]) .cap,.ex:not([data-code]) pre';
 function setEdit(on) {
   for (const t of frame.querySelectorAll(`.pj :is(${TEXT}),.toc .name,.toc .role,.toc .ct a,.toc nav>p,.toc nav>ol>li>a`)) on ? t.setAttribute('contenteditable', 'plaintext-only') : t.removeAttribute('contenteditable');
   say(on ? '글을 눌러 바로 고치세요. 막대그래프의 숫자는 막대 길이와 묶여 있어 여기서는 고칠 수 없습니다.' : '화면에서 고칠 부분을 누르면 오른쪽에 해당 설정이 열립니다.');
@@ -463,6 +504,7 @@ frameEl.addEventListener('load', () => {
   $('#jump').replaceChildren(new Option('맨 위 (사이드바)', ''), ...[...frame.querySelectorAll('.pj')].map((p) => new Option(p.querySelector('h3').textContent, p.id)));
   const spot = (v, t) => { const o = new Option(t, v); o.dataset.t = t; return o; };
   $('#dia-at').replaceChildren(...[...frame.querySelectorAll('.pj')].map((p) => spot(p.id, p.querySelector('h3').textContent)));
+  $('#code-at').replaceChildren(...[...frame.querySelectorAll('#challenge .pj')].map((p) => spot(p.id, p.querySelector('h3').textContent)));
   drawn.clear();
   $('#edit').checked = false; textDirty = htmlDirty = false; person = tocNav = null;
   paint(); fit();
@@ -517,7 +559,7 @@ $('#save').onclick = async () => {
   }
 };
 $('#undo').onclick = () => { state = past.pop(); lastKey = ''; paint(); };
-$('#reset').onclick = () => { set({ ...START, dia: state.dia }); };
+$('#reset').onclick = () => { set({ ...START, dia: state.dia, code: state.code }); };
 $('#jump').onchange = (e) => (frame.getElementById(e.target.value) || frame.body).scrollIntoView({ behavior: 'smooth' });
 $('#edit').onchange = (e) => setEdit(e.target.checked);
 for (const b of document.querySelectorAll('#view button')) b.onclick = () => { width = +b.dataset.w; for (const x of document.querySelectorAll('#view button')) x.setAttribute('aria-pressed', String(x === b)); fit(); };
