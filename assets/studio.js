@@ -2,10 +2,9 @@
 const $ = (s) => document.querySelector(s);
 const PAGE = 'career.html', CSS = 'assets/project.css', KEY = 'project-studio';
 const BASE = {
-  w: 1040, gapProj: 80, gapSkill: 34, rule: 'off', order: ['result', 'chart', 'dia', 'skill'],
+  w: 1040, gapProj: 80, gapSkill: 34, rule: 'off', order: ['skill', 'dia'],
   title: 20, titleW: 'bold', date: 'right',
   tag: 'box', role: 'on',
-  result: 16, resultW: 'normal', resultStyle: 'plain',
   chart: 'on', cols: '2', barH: 13, before: 'light',
   skill: 16.5, mark: 'none',
   label: 'on', body: 15, lh: 1.75, gapRow: 6,
@@ -16,7 +15,7 @@ const BASE = {
   personDir: 'col', personH: 'l', personV: 't', tocDir: 'col', tocH: 'l', tocV: 't',
   docH: 'c', headH: 'l', ganttH: 'l',
   titleH: 'l', titleV: 'm', metaDir: 'row', metaH: 'l', metaV: 'm',
-  resDir: 'col', resH: 'l', resV: 't', chartH: 'l', chartV: 't',
+  endW: 'normal', chartH: 'l', chartV: 't',
   itemDir: 'col', itemH: 'l', itemV: 't', headW: 230,
   bodyDir: 'row', bodyH: 'l', bodyV: 't', listDir: 'col', listH: 'l', listV: 't',
   font: 'type', ls: 0, padL: 0, headGap: 18, jobS: 13.5, sideF: 13,
@@ -41,8 +40,8 @@ const faces = (k, base) => FONTS[k][1].flatMap(([f, bold]) => (bold ? [400, 700]
 const START = { ...BASE, sideF: 13, name: 13, jobS: 13, ct: 13, toc: 13, metaDir: 'half', metaH: 'r', metaV: 't', padL: 28, headGap: 22 };
 const PRESET = {
   '기본': {},
-  '촘촘하게': { gapProj: 52, gapSkill: 22, gapRow: 3, lh: 1.6, body: 14.5, title: 19, result: 15, skill: 15.5, barH: 11 },
-  '여유 있게': { gapProj: 120, gapSkill: 46, gapRow: 12, lh: 1.85, body: 15.5, title: 22, result: 17, skill: 17 },
+  '촘촘하게': { gapProj: 52, gapSkill: 22, gapRow: 3, lh: 1.6, body: 14.5, title: 19, skill: 15.5, barH: 11 },
+  '여유 있게': { gapProj: 120, gapSkill: 46, gapRow: 12, lh: 1.85, body: 15.5, title: 22, skill: 17 },
 };
 const range = (k, t, min, max, step, u = 'px') => ({ k, t, min, max, step, u });
 const pick = (k, t, o) => ({ k, t, o });
@@ -53,7 +52,7 @@ const DIR = { col: '세로로', row: '가로로' }, HA = { l: '왼쪽', c: '가�
 const align = (k, need = (s) => s[k + 'Dir'] === 'row', dir = true) => [
   ...(dir ? [pick(k + 'Dir', '배치', DIR)] : []), pick(k + 'H', '가로 정렬', HA), { ...pick(k + 'V', '세로 정렬', VA), need },
 ];
-const ALLH = ['titleH', 'metaH', 'resH', 'chartH', 'itemH', 'bodyH', 'listH'];
+const ALLH = ['titleH', 'metaH', 'chartH', 'itemH', 'bodyH'];
 const GROUPS = [
   { id: 'font', t: '글꼴', f: [{ ...pick('font', '글꼴', Object.fromEntries(Object.entries(FONTS).map(([k, v]) => [k, v[0]]))), font: true }, range('ls', '글자 사이', -1, 2, .1)] },
   { id: 'side', t: '왼쪽·오른쪽 사이드바', f: [pick('idPos', '인적사항', SIDE), pick('tocPos', '목차', SIDE), pick('first', '같은 쪽일 때', { id: '인적사항 먼저', toc: '목차 먼저' }), { ...range('sideF', '글자 크기 통일', 10, 20, .5), also: ['name', 'jobS', 'ct', 'toc'] }, range('sideW', '사이드바 폭', 120, 260, 4), range('sideGap', '본문과 간격', 12, 80, 2), range('sideTop', '시작 높이', 0, 420, 4), pick('stick', '스크롤하면', { on: '위에 붙기', off: '같이 올라가기' }), pick('sideLine', '본문 쪽 선', { off: '없음', on: '가는 선' })] },
@@ -63,12 +62,10 @@ const GROUPS = [
   { id: 'all', t: '전체 배치', f: [range('w', '전체 폭', 760, 1280, 20), range('gapProj', '프로젝트 사이', 24, 160, 4), pick('rule', '사이 구분선', { off: '없음', on: '가는 선' }), range('padL', '본문 들여쓰기', 0, 80, 2), range('headGap', '제목과 본문', 6, 60, 2)], order: true },
   { id: 'title', t: '프로젝트명과 기간', f: [range('title', '글자 크기', 15, 30, .5), pick('titleW', '굵기', { bold: '굵게', normal: '보통' }), pick('date', '기간 배치', { below: '세로로', right: '가로로' }), ...align('title', (s) => s.date === 'right', false)] },
   { id: 'meta', t: '과제·기술·역할', f: [pick('tag', '과제·기술', { box: '상자', line: '한 줄', off: '숨기기' }), pick('role', '역할', ON), pick('metaDir', '배치', { half: '반반', row: '가로로', col: '세로로' }), ...align('meta', (s) => s.metaDir !== 'col', false)] },
-  { id: 'result', t: '성과 문구', f: [range('result', '글자 크기', 14, 28, .5), pick('resultW', '굵기', { normal: '보통', bold: '굵게' }), pick('resultStyle', '모양', { bar: '왼쪽 선', plain: '글자만', under: '밑줄', fill: '바탕색' }), ...align('res')] },
   { id: 'chart', t: '그래프와 수치', f: [pick('chart', '표시', ON), pick('cols', '배치', { 1: '세로로', 2: '가로로' }), range('barH', '막대 두께', 6, 26, 1), pick('before', '이전 막대', { light: '연한 색', hatch: '빗금', line: '테두리만' }), ...align('chart', (s) => s.cols === '2', false)] },
   { id: 'dia', t: '도식', f: [range('diaW', '폭', 40, 100, 5, '%'), pick('diaH', '가로 정렬', HA), range('diaText', '글자 크기', 11, 20, 1), pick('diaLook', '상자', { line: '테두리', fill: '연한 바탕' })], dia: true },
-  { id: 'skill', t: '항목 제목', f: [range('skill', '글자 크기', 13, 24, .5), pick('mark', '앞 기호', { none: '없음', '#': '#', '*': '*', '›': '›', '■': '■' }), range('gapSkill', '항목 사이', 10, 80, 2), ...align('item'), { ...range('headW', '제목 칸 폭', 120, 380, 10), need: (s) => s.itemDir === 'row' || s.resDir === 'row' }] },
-  { id: 'body', t: '상황·행동·결과', f: [pick('label', '라벨', ON), range('body', '글자 크기', 13, 20, .5), range('lh', '줄 간격', 1.3, 2.2, .05, ''), range('gapRow', '줄 사이', 0, 24, 1), ...align('body', (s) => s.bodyDir === 'row' && s.label === 'on')] },
-  { id: 'list', t: '구현 범위·협업 목록', f: align('list') },
+  { id: 'skill', t: '하위 항목 제목', f: [range('skill', '글자 크기', 13, 24, .5), pick('mark', '앞 기호', { none: '없음', '#': '#', '*': '*', '›': '›', '■': '■' }), range('gapSkill', '항목 사이', 10, 80, 2), ...align('item'), { ...range('headW', '제목 칸 폭', 120, 380, 10), need: (s) => s.itemDir === 'row' }] },
+  { id: 'body', t: '상황·행동·구현·결과', f: [pick('label', '라벨', ON), range('body', '글자 크기', 13, 20, .5), pick('endW', '결과 줄', { normal: '보통', bold: '굵게' }), range('lh', '줄 간격', 1.3, 2.2, .05, ''), range('gapRow', '줄 사이', 0, 24, 1), ...align('body', (s) => s.bodyDir === 'row' && s.label === 'on')] },
 ];
 
 const diaCss = (s) => `body.j main .dia{margin:20px 0 4px;overflow-x:auto;text-align:${{ l: 'left', c: 'center', r: 'right' }[s.diaH]}}
@@ -125,19 +122,16 @@ function alignCss(s, p, t, add) {
     add('>header .meta dd:nth-of-type(3)', `text-align:${T[s.metaH]}`);
     if (s.metaDir === 'col' && s.tag === 'line') add('>header .meta dd:nth-of-type(4)::before', 'content:none');
   }
-  // 성과
-  if (on('resH')) { add(' .res', `text-align:${T[s.resH]}`); if (s.resultStyle === 'under') add(' .result', `margin-left:${s.resH === 'l' ? 0 : 'auto'};margin-right:${s.resH === 'r' ? 0 : 'auto'}`); }
-  if (s.resDir === 'row') { q(' .res', `display:grid;grid-template-columns:${s.headW}px 1fr;gap:20px;align-items:${V[s.resV]}`); q(' .result', 'margin-top:0'); q(' .res h4', 'text-align:left'); }
   // 그래프와 수치
   if (on('chartH')) {
     q(' .cmp', `grid-template-columns:${s.cols === '2' ? 'repeat(2,minmax(0,380px))' : 'minmax(0,560px)'};justify-content:${J[s.chartH]}`);
-    add(' .nums', `justify-content:${J[s.chartH]}`); add(' .nums>div', `text-align:${T[s.chartH]}`); add('>div>.ref', `text-align:${T[s.chartH]}`);
+    add(' .nums', `justify-content:${J[s.chartH]}`); add(' .nums>div', `text-align:${T[s.chartH]}`); add(' .ref', `text-align:${T[s.chartH]}`);
   }
   if (s.cols === '1') q(' .nums', `flex-direction:column;align-items:${J[s.chartH]}`);
-  if (s.cols === '2' && on('chartV')) q(' .cmp,>div>.nums', `align-items:${V[s.chartV]}`);
+  if (s.cols === '2' && on('chartV')) q(' .cmp, .nums', `align-items:${V[s.chartV]}`);
   // 항목 제목과 내용
   if (on('itemH')) add(' .solve h4', `text-align:${T[s.itemH]}`);
-  if (s.itemDir === 'row') { q(' .solve>div', `display:grid;grid-template-columns:${s.headW}px 1fr;gap:20px;align-items:${V[s.itemV]}`); q(' .solve .three,>div>.solve .dot', 'margin-top:0'); q(' .solve .dot li:first-child', 'margin-top:0'); }
+  if (s.itemDir === 'row') { q(' .solve>div', `display:grid;grid-template-columns:${s.headW}px 1fr;gap:20px;align-items:${V[s.itemV]}`); q(' .solve .three,>div>.solve .dot', 'margin-top:0'); q(' .solve .cmp, .solve .nums, .solve .ref', 'grid-column:2;margin-top:0'); q(' .solve .dot li:first-child', 'margin-top:0'); }
   // 상황·행동·결과
   if (on('bodyH')) add(' .three dd', `text-align:${T[s.bodyH]}`);
   if (s.bodyDir === 'col') { add(' .three>div', 'grid-template-columns:1fr;gap:0'); if (on('bodyH')) add(' .three dt', `text-align:${T[s.bodyH]}`); }
@@ -177,13 +171,9 @@ function toCss(s, base = '../') {
   add('>header', `margin-bottom:${s.headGap}px`);
   if (s.padL) { add('>div', `padding-left:${Math.min(12, s.padL)}px`); out.push(`@media (min-width:761px){${p}>div{padding-left:${s.padL}px}}`); }
   const n = (k) => s.order.indexOf(k) + 1;
-  add('>div>.res', `order:${n('result')}`);
-  add(' .result', 'margin-top:4px');
-  add('>div>.cmp,>div>.nums,>div>.ref', `order:${n('chart')}`);
   add('>div>.solve', `order:${n('skill')}`);
   add('>div>.dia', `order:${n('dia')}`);
   if (Object.keys(s.dia).length) out.push(diaCss(s));
-  if (n('result') > 1) add('>div>.res', 'margin-top:28px');
   add('>header h3', `font-size:${s.title}px;font-weight:${s.titleW}`);
   if (s.date === 'below') {
     add('>header h3', 'padding-right:0');
@@ -196,21 +186,19 @@ function toCss(s, base = '../') {
   }
   if (s.tag === 'off') add(`${a},${b}`, 'display:none');
   if (s.role === 'off') add('>header .meta dd:nth-of-type(3)', 'display:none');
-  add(' .result', `font-size:${s.result}px;font-weight:${s.resultW}`);
-  if (s.resultStyle !== 'bar') add(' .result', 'border-left:0;padding-left:0');
-  if (s.resultStyle === 'under') add(' .result', 'width:fit-content;border-bottom:2px solid var(--ink);padding-bottom:3px');
-  if (s.resultStyle === 'fill') add(' .result', 'background:#ebe8df;padding:9px 14px');
-  if (s.chart === 'off') add('>div>.cmp,>div>.nums,>div>.ref', 'display:none');
+  if (s.chart === 'off') add(' .cmp, .nums, .ref', 'display:none');
   out.push(`@media (min-width:761px){${p} .cmp{grid-template-columns:${s.cols === '2' ? '1fr 1fr' : '1fr'}}}`);
   add(' .cmp i::before', `height:${s.barH}px`);
   if (s.before === 'hatch') add(' .cmp i:not(.now)::before', 'background:repeating-linear-gradient(135deg,#8a877e 0 1px,transparent 1px 5px);border-color:#2b2b2b');
   if (s.before === 'line') add(' .cmp i:not(.now)::before', 'background:none;border-color:#2b2b2b');
-  add('>div>.solve', `gap:${s.gapSkill}px;margin-top:${s.gapSkill}px`);
+  add('>div>.solve', `gap:${s.gapSkill}px;margin-top:0`);
+  if (n('skill') > 1) add('>div>.solve', `margin-top:${s.gapSkill}px`);
   add(' h4', `font-size:${s.skill}px;font-weight:700`);
   if (s.mark !== 'none') add(' h4::before', `content:"${s.mark} ";color:#8a877e${s.mark === '■' ? ';font-size:.6em;vertical-align:.2em' : ''}`);
   add(' .three', `gap:${s.gapRow}px`);
   add(' .three dd, .dot li', `font-size:${s.body}px;line-height:${s.lh}`);
   add(' .three dt', `font-size:${s.body - 1}px;line-height:${(s.lh * s.body / (s.body - 1)).toFixed(3)}`);
+  if (s.endW === 'bold') add(' .three>div:last-child dd', 'font-weight:700');
   if (s.label === 'off') { add(' .three dt', 'display:none'); add(' .three>div', 'grid-template-columns:1fr'); }
   out.push(...alignCss(s, p, t, add));
   return `/* 프로젝트 컴포넌트 디자인. studio에서 저장하면 이 파일이 통째로 바뀐다 */\n/*studio:${JSON.stringify(s).replace(/\*\//g, '*\\/')}*/\n${out.join('\n')}\n`;
@@ -270,7 +258,9 @@ function set(patch, key = '') {
   paint();
 }
 
-const NAMES = { result: '성과 문구', chart: '그래프와 수치', dia: '도식', skill: '역량 상세' };
+// 예전 설정에 있던 '성과'와 '그래프' 순서는 이제 하위 항목 안에 들어갔으므로 걷어낸다
+const okOrder = (o) => ['skill', 'dia'].filter((k) => !o.includes(k)).concat(o.filter((k) => k === 'skill' || k === 'dia')).slice(0, 2);
+const NAMES = { skill: '하위 항목', dia: '도식' };
 function drawOrder() {
   $('#order').replaceChildren(...state.order.map((k, i) => {
     const li = document.createElement('li'), s = document.createElement('span');
@@ -442,8 +432,8 @@ function fit() {
   Object.assign(frameEl.style, { width: width + 'px', height: h / z + 'px', transform: `scale(${z})` });
   Object.assign($('#fit').style, { width: width * z + 'px', height: h + 'px' });
 }
-const AREA = [['.dia', 'dia'], ['header .meta dd:nth-of-type(2)', 'title'], ['header .meta', 'meta'], ['header', 'title'], ['.res', 'result'], ['.cmp,.nums,.ref', 'chart'], ['h4', 'skill'], ['.dot', 'list'], ['.solve', 'body']];
-const TEXT = 'h3,h4,.meta dd,.result,.cmp dt,.nums dt,.nums dd,.ref,.three dt,.three dd,.dot li';
+const AREA = [['.dia', 'dia'], ['header .meta dd:nth-of-type(2)', 'title'], ['header .meta', 'meta'], ['header', 'title'], ['.cmp,.nums,.ref', 'chart'], ['h4', 'skill'], ['.solve', 'body']];
+const TEXT = 'h3,h4,.meta dd,.cmp dt,.nums dt,.nums dd,.ref,.three dt,.three dd,.dot li';
 function setEdit(on) {
   for (const t of frame.querySelectorAll(`.pj :is(${TEXT}),.toc .name,.toc .role,.toc .ct a,.toc nav>p,.toc nav>ol>li>a`)) on ? t.setAttribute('contenteditable', 'plaintext-only') : t.removeAttribute('contenteditable');
   say(on ? '글을 눌러 바로 고치세요. 막대그래프의 숫자는 막대 길이와 묶여 있어 여기서는 고칠 수 없습니다.' : '화면에서 고칠 부분을 누르면 오른쪽에 해당 설정이 열립니다.');
@@ -539,11 +529,11 @@ try { draft = JSON.parse(localStorage.getItem(KEY)); } catch {}
 const all = document.createElement('style'); all.textContent = Object.keys(FONTS).map((k) => faces(k, '')).join('\n'); document.head.append(all);
 buildPanel(); paint(); fit();
 (async () => {
-  const read = (t) => { try { const v = { ...BASE, ...JSON.parse(t) }; if (!v.order.includes('dia')) v.order = v.order.flatMap((k) => k === 'chart' ? [k, 'dia'] : [k]); return v; } catch { return null; } };
+  const read = (t) => { try { const v = { ...BASE, ...JSON.parse(t) }; v.order = okOrder(v.order); return v; } catch { return null; } };
   let file = null;
   try { const m = (await (await fetch(CSS, { cache: 'no-store' })).text()).match(/\/\*studio:(.*?)\*\//); file = m && read(m[1]); } catch {}
   state = file || { ...START }; saved = JSON.stringify(state);
-  const fixOrder = (v) => { if (v.order && !v.order.includes('dia')) v.order = v.order.flatMap((k) => k === 'chart' ? [k, 'dia'] : [k]); return v; };
+  const fixOrder = (v) => { if (v.order) v.order = okOrder(v.order); return v; };
   if (draft) fixOrder(draft.state || draft);
   ready = true;
   // 저장하지 않은 설정이 있으면 불러오되, 그사이 파일에서 바뀐 값은 파일을 따른다
