@@ -189,8 +189,6 @@ h2::before{content:"* ";color:var(--ink)}
   .sheet.letter{aspect-ratio:auto;padding:14mm 0 0}.letter .say{max-width:none}
 }
 
-/* 배경·주요 업무는 항상 펼침 */
-.more{margin-top:22px;padding-bottom:0}
 /* 기술적 도전과 개선 설계: 번호 목록 */
 .no{display:inline-block;min-width:1.7em}
 .case>.small{margin-top:4px}
