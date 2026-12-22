@@ -1,0 +1,20 @@
+/* 프로젝트 컴포넌트 디자인. studio에서 저장하면 이 파일이 통째로 바뀐다 */
+/*studio:{"w":1040,"gapProj":80,"gapSkill":34,"rule":"off","order":["result","chart","skill"],"title":20,"titleW":"bold","date":"right","tag":"box","role":"on","result":16,"resultW":"normal","resultStyle":"plain","chart":"on","cols":"2","barH":13,"before":"light","skill":16.5,"mark":"none","label":"on","body":15,"lh":1.75,"gapRow":6}*/
+body.j .nav,body.j .desk{max-width:1040px}
+@media (min-width:1240px){body.j .nav,body.j .desk{max-width:min(1040px,calc(100vw - 400px))}}
+@media screen{body.j main .pj.one{padding:44px 0 36px}}
+body.j main .pj.one>div{display:flex;flex-direction:column}
+body.j main .pj.one>div>.lead,body.j main .pj.one>div>.result{order:1}
+body.j main .pj.one>div>.result{margin-top:4px}
+body.j main .pj.one>div>.cmp,body.j main .pj.one>div>.nums,body.j main .pj.one>div>.ref{order:2}
+body.j main .pj.one>div>.solve{order:3}
+body.j main .pj.one>header h3{font-size:20px;font-weight:bold}
+body.j main .pj.one .result{font-size:16px;font-weight:normal}
+body.j main .pj.one .result{border-left:0;padding-left:0}
+@media (min-width:761px){body.j main .pj.one .cmp{grid-template-columns:1fr 1fr}}
+body.j main .pj.one .cmp i::before{height:13px}
+body.j main .pj.one>div>.solve{gap:34px;margin-top:34px}
+body.j main .pj.one h4{font-size:16.5px;font-weight:700}
+body.j main .pj.one .three{gap:6px}
+body.j main .pj.one .three dd,body.j main .pj.one .dot li{font-size:15px;line-height:1.75}
+body.j main .pj.one .three dt{font-size:14px;line-height:1.875}
