@@ -130,7 +130,9 @@ body{font-size:8.7pt;line-height:1.47}.sheet{--g:3.4mm}section{margin-top:4.2mm!
 
 /* 인적사항: 왼쪽 이름·직무, 오른쪽 메일·깃허브 */
 header.hd{display:flex!important;flex-direction:row!important;justify-content:space-between;align-items:flex-end!important;gap:6mm}
-.hd .role{margin-top:1.2mm;font-size:15px;color:var(--body)}
+/* 이름과 직무는 제목 "이력서"와 같은 크기 */
+.hd .name,.hd .role{font-size:11pt;line-height:1.6}
+.hd .role{margin-top:0;color:var(--body)}
 .hd .ct{text-align:right!important;line-height:1.6}
 .hd .ct *{text-align:right!important}
 @media (max-width:760px){header.hd{flex-direction:column!important;align-items:flex-start!important;gap:3mm}.hd .ct,.hd .ct *{text-align:left!important}}
