@@ -100,3 +100,26 @@ body.j{font-size:15px;line-height:1.75;padding:0 28px 96px}
   .j .toc .id{display:flex;margin:0}
   .j .toc .ct{margin:0;text-align:right}
 }
+
+/* PDF: 종이 바탕은 희게, 상자는 쪽 사이에서 잘리지 않게 */
+@media print{
+  html,body.j,.j .desk,.j main.sheet{background:none!important;box-shadow:none!important}
+  .j main.sheet{padding:0!important;max-width:none!important}
+  body.j main .pj.one{break-inside:auto}
+  .j .pj.one>header,.j .skill>h4,.j h2,.j .lead,.j .cap{break-after:avoid!important}
+  .j .pj.one>header,.j .dia,.j .ex,.j .cmp,.j .nums,.j .vs,.j .three>div{break-inside:avoid!important}
+  .j .skill,.j .solve,.j .solve>div,.j .three{break-inside:auto!important}
+  .j .three,.j .skill:not(:has(.dia,.ex,.vs,.cmp,.nums)){break-inside:avoid!important}
+  .j .dia{border:0!important}
+  /* 구분선은 제목과 함께 다음 쪽으로 넘어가게 */
+  body.j main .pj.one{border-top:0!important;padding-top:0!important}
+  body.j main .pj.one+.pj.one>header{border-top:1px solid #d5d2c8;padding-top:26px;margin-top:20px}
+  body.j main .pj.one+.pj.one>header .meta dd:nth-of-type(2){top:30px!important}
+  body.j main #case1>header{margin-top:22px}
+  body.j main #projects,body.j main #challenge{margin-top:34px!important}
+  body.j main #erp .dia{padding:16px 20px 12px!important}
+  body.j main #erp .dia svg{width:auto!important;max-width:100%!important;height:560px!important;display:block;margin:0 auto}
+  /* 쪽 폭에 맞춰 줄어도 읽히는 크기 */
+  .j .ex pre{font-size:10.4pt!important;line-height:1.5!important}
+  .j .ex .cap,.j .cap,.j .cmp dt,.j .cmp dd,.j .nums dt,.j .ref,.j .meta dd,.j .toc .role,.j .toc .ct{font-size:10.6pt!important}
+}
