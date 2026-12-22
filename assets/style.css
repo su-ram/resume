@@ -196,3 +196,13 @@ h2::before{content:"* ";color:var(--ink)}
 .case>.small{margin-top:4px}
 .case+.case{margin-top:56px}
 @media print{.more{margin-top:2.5mm}.case+.case{margin-top:6mm}.meta dd+dt+dd{margin-top:.5mm}.meta dd::before{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+/* 목차: 대항목으로 바로 이동 */
+.toc{margin-top:26px;display:grid;grid-template-columns:auto 1fr;gap:6px 28px;align-items:baseline}
+.toc p{font-size:13.5px;color:var(--mute)}
+.toc ol{list-style:none;display:flex;flex-wrap:wrap;gap:4px 30px}
+.toc a{text-decoration:none;color:var(--ink)}
+.toc a::before{content:"* "}
+.toc a:hover{text-decoration:underline}
+@media (max-width:760px){.toc{grid-template-columns:1fr}.toc ol{display:grid}.toc a{display:block;padding:4px 0}}
+@media print{.toc{margin-top:4mm}.toc p{font-size:8.3pt}}
