@@ -1,6 +1,15 @@
-// 형광펜: 마우스로 드래그한 뒤 3초가 지나면 서서히 옅어지고 선택이 풀린다
+// 형광펜: 페이지를 열 때마다 6가지 색 중 하나를 고르고, 드래그한 뒤 3초가 지나면 서서히 옅어진다
 {
-  const PEN = [222, 196, 96], ALPHA = 0.42, HOLD = 3000, FADE = 800;
+  const PENS = [
+    [255, 226, 60],   // 노랑
+    [178, 232, 88],   // 연두
+    [110, 226, 196],  // 민트
+    [126, 200, 255],  // 하늘색
+    [192, 162, 255],  // 보라
+    [255, 172, 206],  // 연핑크
+  ];
+  const PEN = PENS[Math.floor(Math.random() * PENS.length)];
+  const ALPHA = 0.5, HOLD = 3000, FADE = 800;
   const rules = document.head.appendChild(document.createElement('style')).sheet;
   rules.insertRule('::selection{}');
   const tint = (a) => { rules.cssRules[0].style.backgroundColor = `rgba(${PEN},${a})`; };
@@ -31,38 +40,5 @@
       };
       frame = requestAnimationFrame(step);
     }, HOLD);
-  });
-}
-
-// 포스트잇: 마우스, 터치, 방향키로 옮긴다
-for (const note of document.querySelectorAll('.note')) {
-  let x = 0, y = 0, from = null;
-  const move = (nx, ny) => {
-    const box = note.getBoundingClientRect();
-    const left = box.left + scrollX - x, top = box.top + scrollY - y;
-    const doc = document.documentElement;
-    x = Math.min(Math.max(nx, 4 - left), doc.clientWidth - box.width - 4 - left);
-    y = Math.min(Math.max(ny, 4 - top), doc.scrollHeight - box.height - 4 - top);
-    note.style.setProperty('--x', x + 'px');
-    note.style.setProperty('--y', y + 'px');
-  };
-  note.addEventListener('pointerdown', (e) => {
-    if (e.button !== 0) return;
-    from = { px: e.pageX, py: e.pageY, x, y };
-    note.setPointerCapture(e.pointerId);
-    note.classList.add('held');
-    getSelection().removeAllRanges();
-  });
-  note.addEventListener('pointermove', (e) => {
-    if (from) move(from.x + e.pageX - from.px, from.y + e.pageY - from.py);
-  });
-  const drop = () => { from = null; note.classList.remove('held'); };
-  note.addEventListener('pointerup', drop);
-  note.addEventListener('pointercancel', drop);
-  note.addEventListener('keydown', (e) => {
-    const d = { ArrowLeft: [-16, 0], ArrowRight: [16, 0], ArrowUp: [0, -16], ArrowDown: [0, 16] }[e.key];
-    if (!d) return;
-    e.preventDefault();
-    move(x + d[0], y + d[1]);
   });
 }
