@@ -1,16 +1,14 @@
-/* 디자인 시안: 종이 없이 넓은 여백, 고딕, 왼쪽 레일 목차, 적갈색 포인트. 내용은 career.html과 같다 */
-@font-face{font-family:"SUIT V";src:url(../fonts/juice/SUIT-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"Plex Mono";src:url(../fonts/juice/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-display:swap}
-:root{--ink:#1b1a18;--body:#3a3935;--mute:#77746c;--line:#dcd9d0;--accent:#9c3d2a;--type:"SUIT V",sans-serif;--mono:"Plex Mono","SUIT V",monospace}
+/* 디자인 시안: 종이 없이 넓은 여백, 이력서와 같은 타자기 글꼴, 왼쪽 레일 목차, 적갈색 포인트. 내용은 career.html과 같다 */
+:root{--ink:#1b1a18;--body:#3a3935;--mute:#77746c;--line:#dcd9d0;--accent:#9c3d2a;--type:"Courier Prime","Nanum Gothic Coding",monospace;--mono:var(--type)}
 html{background:#f8f7f3}
-body.j{text-shadow:none;font-size:15.5px;line-height:1.7;padding:0 28px 96px}
+body.j{font-size:15px;line-height:1.75;padding:0 28px 96px}
 .j .nav{max-width:1110px;margin:0 auto;padding:22px 0;gap:6px 30px}
 .j .nav a{color:var(--mute)}.j .nav a:hover,.j .nav a[aria-current]{color:var(--ink);text-underline-offset:7px}
 .j .desk{max-width:1110px}
 .j .sheet{max-width:none;padding:84px 0 0;background:none;box-shadow:none}
 .j .doc-t{font-size:30px;letter-spacing:22px;margin-right:-22px}
 .j .id{margin-top:56px;padding-bottom:26px;background:none}
-.j .name{font-size:32px;letter-spacing:-.5px}
+.j .name{font-size:32px;}
 .j .id .role{font-size:16px;color:var(--mute)}
 .j .id .ct{font-family:var(--mono);font-size:13.5px;color:var(--mute);line-height:1.7}
 /* 간트차트 */
@@ -25,7 +23,7 @@ body.j{text-shadow:none;font-size:15.5px;line-height:1.7;padding:0 28px 96px}
 .j .tl .row:hover .bar{background:var(--accent)}
 /* 왼쪽 레일 + 본문 */
 .j section{margin-top:120px;padding-left:270px}
-.j h2{font-size:25px;font-weight:600;letter-spacing:-.3px;padding-bottom:16px}
+.j h2{font-size:24px;font-weight:700;padding-bottom:16px}
 .j h2::before{content:"※";font-size:12px;font-weight:400;vertical-align:5px;margin-right:9px;color:var(--mute)}
 .j .toc{left:0;right:auto;width:220px;font-size:14px}
 .j .toc .in{margin-top:var(--rail,748px);top:36px}
@@ -36,23 +34,23 @@ body.j{text-shadow:none;font-size:15.5px;line-height:1.7;padding:0 28px 96px}
 .j .toc a:hover,.j .toc a[aria-current]{color:var(--accent);text-decoration:none}
 /* 프로젝트 */
 .j .pj.one{padding:44px 0 36px}
-.j .one>header h3{font-size:20px;letter-spacing:-.3px}
+.j .one>header h3{font-size:20px;}
 .j .meta{font-size:14px;margin-top:8px;align-items:center;gap:8px}
 .j .one .meta dd:nth-of-type(1),.j .one .meta dd:nth-of-type(4){margin:0;border:1px solid var(--line);padding:1px 9px;font-family:var(--mono);font-size:12.5px;line-height:1.65;color:var(--mute)}
 .j .one .meta dd:nth-of-type(4)::before{content:none}
 .j .one .meta dd:nth-of-type(2){font-size:13px}
-.j .result{border-left:2px solid var(--accent);padding-left:13px;font-size:17.5px;letter-spacing:-.2px}
+.j .result{border-left:2px solid var(--accent);padding-left:13px;font-size:17.5px;}
 .j .cmp i::before{border-color:#a9a59a;background:#e4e1d8}
 .j .cmp i.now::before{background:var(--ink);border-color:var(--ink)}
 .j .cmp i,.j .nums dd{font-family:var(--mono)}
-.j .nums dd{font-weight:400;font-size:20px}
-.j .skill h4{font-size:16.5px;letter-spacing:-.2px}
+.j .nums dd{font-weight:700;font-size:20px}
+.j .skill h4{font-size:16.5px;}
 .j .solve h4::before,.j .block>h4::before{content:none}
 .j .solve h4,.j .block>h4{font-weight:700}
 .j .three dt{font-size:14px;line-height:1.88}
 .j .dot li::before{background:var(--ink)}
-.j .pull{font-size:19px;letter-spacing:-.3px}
-.j .no{color:var(--accent);font-family:var(--mono);font-weight:400}
+.j .pull{font-size:19px;}
+.j .no{color:var(--accent);font-weight:700}
 .j pre{font-family:var(--mono);background:#efede6}
 @media (max-width:1100px){
   .j section{padding-left:0;margin-top:84px}
@@ -72,3 +70,6 @@ body.j{text-shadow:none;font-size:15.5px;line-height:1.7;padding:0 28px 96px}
 .j .three>div{grid-template-columns:3.2em 1fr;gap:18px}
 .j .skill .three{gap:8px;margin-top:10px}
 .j .solve:has(>.skill){gap:34px;margin-top:34px}
+/* 타자기 글꼴은 글자 폭이 넓어서 본문을 조금 넓히고 본문·제목 간격으로 덩어리를 나눈다 */
+.j .three dd,.j .dot,.j .case p,.j .block p{max-width:680px}
+.j .name{letter-spacing:1px}
