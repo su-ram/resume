@@ -9,6 +9,9 @@ const BASE = {
   chart: 'on', cols: '2', barH: 13, before: 'light',
   skill: 16.5, mark: 'none',
   label: 'on', body: 15, lh: 1.75, gapRow: 6,
+  idPos: 'left', tocPos: 'left', first: 'id', sideW: 148, sideGap: 28, sideTop: 84, stick: 'on', sideLine: 'off',
+  name: 23, job: 'on', contact: 'on', ct: 12,
+  tocHead: 'on', toc: 13.5, tocGap: 12, tocMark: 'bold', tocSub: 'off',
 };
 const PRESET = {
   '기본': {},
@@ -18,7 +21,11 @@ const PRESET = {
 const range = (k, t, min, max, step, u = 'px') => ({ k, t, min, max, step, u });
 const pick = (k, t, o) => ({ k, t, o });
 const ON = { on: '보이기', off: '숨기기' };
+const SIDE = { left: '왼쪽', right: '오른쪽', off: '숨기기' };
 const GROUPS = [
+  { id: 'side', t: '왼쪽·오른쪽 사이드바', f: [pick('idPos', '인적사항', SIDE), pick('tocPos', '목차', SIDE), pick('first', '같은 쪽일 때', { id: '인적사항 먼저', toc: '목차 먼저' }), range('sideW', '사이드바 폭', 120, 260, 4), range('sideGap', '본문과 간격', 12, 80, 2), range('sideTop', '시작 높이', 0, 420, 4), pick('stick', '스크롤하면', { on: '위에 붙기', off: '같이 올라가기' }), pick('sideLine', '본문 쪽 선', { off: '없음', on: '가는 선' })] },
+  { id: 'person', t: '인적사항', f: [range('name', '이름 크기', 15, 36, .5), pick('job', '직무', ON), pick('contact', '연락처', ON), range('ct', '연락처 크기', 10, 16, .5)] },
+  { id: 'toc', t: '목차', f: [pick('tocHead', "'목차' 글자", ON), range('toc', '글자 크기', 11, 18, .5), range('tocGap', '항목 사이', 2, 30, 1), pick('tocMark', '지금 위치', { bold: '굵게', under: '밑줄', bar: '왼쪽 선', none: '진하게만' }), pick('tocSub', '프로젝트 이름', ON)] },
   { id: 'all', t: '전체 배치', f: [range('w', '전체 폭', 760, 1280, 20), range('gapProj', '프로젝트 사이', 24, 160, 4), pick('rule', '사이 구분선', { off: '없음', on: '가는 선' })], order: true },
   { id: 'title', t: '프로젝트명과 기간', f: [range('title', '글자 크기', 15, 30, .5), pick('titleW', '굵기', { bold: '굵게', normal: '보통' }), pick('date', '기간 위치', { right: '오른쪽 끝', below: '제목 아래' })] },
   { id: 'meta', t: '과제·기술·역할', f: [pick('tag', '과제·기술', { box: '상자', line: '한 줄', off: '숨기기' }), pick('role', '역할', ON)] },
@@ -31,7 +38,21 @@ const GROUPS = [
 function toCss(s) {
   const p = 'body.j main .pj.one', out = [];
   const add = (sel, body) => out.push(`${sel.split(',').map((x) => p + x).join(',')}{${body}}`);
-  out.push(`body.j .nav,body.j .desk{max-width:${s.w}px}`, `@media (min-width:1240px){body.j .nav,body.j .desk{max-width:min(${s.w}px,calc(100vw - 400px))}}`);
+  // 사이드바는 본문 바깥 여백에 있으므로, 폭과 간격만큼 본문 최대 폭을 줄여 잘리지 않게 한다
+  out.push(`body.j .nav,body.j .desk{max-width:${s.w}px}`, `@media screen and (min-width:1240px){body.j .nav,body.j .desk{max-width:min(${s.w}px,calc(100vw - ${2 * (s.sideW + s.sideGap + 24)}px))}}`);
+  const t = 'body.j main .toc', side = [];
+  side.push(`${t}{width:${s.sideW}px}`, `${t}.left{right:calc(100% + ${s.sideGap}px)}`, `${t}.right{left:calc(100% + ${s.sideGap}px)}`);
+  side.push(`${t} .in{margin-top:${s.sideTop}px${s.stick === 'off' ? ';position:static' : ''}}`);
+  if (s.sideLine === 'on') side.push(`${t}.left .in{border-right:1px solid var(--line);padding-right:14px;margin-right:-${Math.round(s.sideGap / 2)}px}`, `${t}.right .in{border-left:1px solid var(--line);padding-left:14px;margin-left:-${Math.round(s.sideGap / 2)}px}`);
+  side.push(`${t} .ct{font-size:${s.ct}px}`, `${t} .ct a{white-space:normal;overflow-wrap:anywhere}`, `${t} ol{gap:${s.tocGap}px}`, `${t} ol ol{gap:${Math.round(s.tocGap * .75)}px;margin-top:${Math.round(s.tocGap * .75)}px}`);
+  out.push(`@media screen and (min-width:1240px){\n${side.join('\n')}\n}`);
+  out.push(`${t} .name{font-size:${s.name}px}`, `${t} nav{font-size:${s.toc}px}`);
+  if (s.job === 'off') out.push(`${t} .role{display:none}`);
+  if (s.contact === 'off') out.push(`${t} .ct{display:none}`);
+  if (s.tocHead === 'off') out.push(`${t} nav>p{display:none}`);
+  if (s.tocMark !== 'bold') out.push(`${t} ol a[aria-current]{font-weight:400}`);
+  if (s.tocMark === 'under') out.push(`${t} ol a[aria-current]{text-decoration:underline;text-underline-offset:5px}`);
+  if (s.tocMark === 'bar') out.push(`${t} ol a[aria-current]{border-left:2px solid var(--ink);padding-left:8px}`);
   out.push(`@media screen{${p}{padding:${Math.round(s.gapProj * .55)}px 0 ${Math.round(s.gapProj * .45)}px}}`);
   if (s.rule === 'on') out.push(`${p}+.pj.one{border-top:1px solid var(--line)}`);
   add('>div', 'display:flex;flex-direction:column');
@@ -72,13 +93,34 @@ function toCss(s) {
   return `/* 프로젝트 컴포넌트 디자인. studio에서 저장하면 이 파일이 통째로 바뀐다 */\n/*studio:${JSON.stringify(s)}*/\n${out.join('\n')}\n`;
 }
 
-let state = { ...BASE }, saved = '', past = [], textDirty = false, frame = null, dir = null;
+let state = { ...BASE }, saved = '', past = [], textDirty = false, htmlDirty = false, frame = null, dir = null;
 const frameEl = $('#page');
 const say = (t, warn) => { $('#msg').textContent = t; $('#msg').classList.toggle('warn', !!warn); };
-const dirty = () => textDirty || JSON.stringify(state) !== saved;
+const dirty = () => textDirty || htmlDirty || JSON.stringify(state) !== saved;
 
+// 인적사항과 목차를 고른 쪽 사이드바로 옮긴다. 글 구조가 바뀌므로 저장할 때 HTML도 함께 쓴다
+let person = null, tocNav = null;
+function place() {
+  person ??= frame.querySelector('.toc .id'); tocNav ??= frame.querySelector('.toc nav');
+  if (!person || !tocNav) return;
+  const bin = { left: frame.querySelector('.toc.left .in'), right: frame.querySelector('.toc.right .in') };
+  const before = bin.left.innerHTML + '|' + bin.right.innerHTML;
+  const items = [[person, state.idPos], [tocNav, state.tocPos]]; if (state.first === 'toc') items.reverse();
+  for (const [el, pos] of items) { el.hidden = pos === 'off'; }
+  const want = { left: [], right: [] };
+  for (const [el, pos] of items) want[pos === 'off' ? 'left' : pos].push(el);
+  for (const k of ['left', 'right']) if ([...bin[k].children].some((c, i) => c !== want[k][i]) || bin[k].children.length !== want[k].length) bin[k].replaceChildren(...want[k]);
+  const top = tocNav.querySelector('a[href="#projects"]')?.parentElement; let sub = top?.querySelector('ol');
+  if (top && state.tocSub === 'on') {
+    if (!sub) { sub = frame.createElement('ol'); top.append(sub); }
+    const list = [...frame.querySelectorAll('.pj')].map((p) => [p.id, p.querySelector('h3').textContent]);
+    if (sub.children.length !== list.length || list.some(([, t], i) => sub.children[i].textContent !== t)) sub.replaceChildren(...list.map(([id, t]) => { const li = frame.createElement('li'), a = frame.createElement('a'); a.href = '#' + id; a.textContent = t; li.append(a); return li; }));
+  } else sub?.remove();
+  if (bin.left.innerHTML + '|' + bin.right.innerHTML !== before) htmlDirty = true;
+}
 function paint() {
   if (frame) {
+    place();
     let el = frame.getElementById('studio-live');
     if (!el) { el = frame.createElement('style'); el.id = 'studio-live'; frame.head.append(el); frame.querySelector(`link[href$="${CSS}"]`)?.setAttribute('media', 'not all'); }
     el.textContent = toCss(state);
@@ -127,7 +169,7 @@ function buildPanel() {
   }
   panel.append(pre);
   for (const g of GROUPS) {
-    const d = document.createElement('details'); d.id = 'g-' + g.id; d.open = g.id === 'all';
+    const d = document.createElement('details'); d.id = 'g-' + g.id; d.open = g.id === 'side';
     const s = document.createElement('summary'); s.textContent = g.t; d.append(s);
     for (const f of g.f) {
       const row = document.createElement('div'); row.className = f.o ? 'f wide' : 'f';
@@ -166,33 +208,34 @@ function fit() {
 const AREA = [['header .meta dd:nth-of-type(2)', 'title'], ['header .meta', 'meta'], ['header', 'title'], ['.result', 'result'], ['.cmp,.nums,.ref', 'chart'], ['h4', 'skill'], ['.solve', 'body']];
 const TEXT = 'h3,h4,.meta dd,.result,.cmp dt,.nums dt,.nums dd,.ref,.three dt,.three dd,.dot li';
 function setEdit(on) {
-  for (const el of frame.querySelectorAll('.pj')) for (const t of el.querySelectorAll(TEXT)) on ? t.setAttribute('contenteditable', 'plaintext-only') : t.removeAttribute('contenteditable');
+  for (const t of frame.querySelectorAll(`.pj :is(${TEXT}),.toc .name,.toc .role,.toc .ct a,.toc nav>p,.toc nav>ol>li>a`)) on ? t.setAttribute('contenteditable', 'plaintext-only') : t.removeAttribute('contenteditable');
   say(on ? '글을 눌러 바로 고치세요. 막대그래프의 숫자는 막대 길이와 묶여 있어 여기서는 고칠 수 없습니다.' : '화면에서 고칠 부분을 누르면 오른쪽에 해당 설정이 열립니다.');
 }
 frameEl.addEventListener('load', () => {
   frame = frameEl.contentDocument;
   if (!frame.querySelector('.pj')) { say('경력기술서를 불러오지 못했습니다. resume 폴더에서 npx serve . 로 열었는지 확인해 주세요.', true); return; }
   const st = frame.createElement('style');
-  st.textContent = '.pj [data-st]{outline:1px dashed #8a877e;outline-offset:4px;cursor:pointer}[contenteditable]{cursor:text}[contenteditable]:hover{background:rgba(0,0,0,.05)}[contenteditable]:focus{outline:2px solid #1b1a18;outline-offset:3px}';
+  st.textContent = '[data-st]{outline:1px dashed #8a877e;outline-offset:4px;cursor:pointer}[contenteditable]{cursor:text}[contenteditable]:hover{background:rgba(0,0,0,.05)}[contenteditable]:focus{outline:2px solid #1b1a18;outline-offset:3px}';
   frame.head.append(st);
-  const find = (t) => { const p = t.closest?.('.pj'); if (!p) return null; for (const [s, g] of AREA) { const e = t.closest(s); if (e && p.contains(e)) return [e, g]; } return [p, 'all']; };
+  const find = (t) => { const q = t.closest?.('.toc .id,.toc nav'); if (q) return [q, q.matches('.id') ? 'person' : 'toc']; if (t.closest?.('.toc')) return [t.closest('.toc .in') || t, 'side']; const p = t.closest?.('.pj'); if (!p) return null; for (const [s, g] of AREA) { const e = t.closest(s); if (e && p.contains(e)) return [e, g]; } return [p, 'all']; };
   let hot = null;
   frame.addEventListener('pointerover', (e) => { hot?.removeAttribute('data-st'); hot = null; if ($('#edit').checked) return; const f = find(e.target); if (f && f[1] !== 'all') { hot = f[0]; hot.setAttribute('data-st', ''); } });
   frame.addEventListener('click', (e) => {
-    const link = e.target.closest?.('a'); if (link && !(link.getAttribute('href') || '').startsWith('#')) e.preventDefault();
+    const link = e.target.closest?.('a'); if (link && $('#edit').checked) e.preventDefault(); else if (link && !(link.getAttribute('href') || '').startsWith('#')) e.preventDefault();
     const f = find(e.target); if (f) openGroup(f[1]);
   });
   // 글을 고치는 동안에는 형광펜의 자동 해제가 선택을 풀지 않게 한다
   frame.defaultView.addEventListener('pointerup', (e) => { if ($('#edit').checked && e.target.closest?.('[contenteditable]')) e.stopImmediatePropagation(); }, true);
   frame.addEventListener('input', (e) => {
     textDirty = true;
+    const c = e.target.closest('.ct a');
+    if (c) c.href = (c.href.startsWith('mailto:') ? 'mailto:' : 'https://') + c.textContent.trim();
     const h = e.target.closest('.pj header h3');
-    if (h) { const t = frame.querySelector(`.tl a[href="#${h.closest('.pj').id}"] .t>span`); if (t) t.textContent = h.textContent; }
+    if (h) { const t = frame.querySelector(`.tl a[href="#${h.closest('.pj').id}"] .t>span`); if (t) t.textContent = h.textContent; const l = frame.querySelector(`.toc ol ol a[href="#${h.closest('.pj').id}"]`); if (l) l.textContent = h.textContent; }
   });
-  $('#jump').replaceChildren(...[...frame.querySelectorAll('.pj')].map((p) => new Option(p.querySelector('h3').textContent, p.id)));
-  $('#edit').checked = false; textDirty = false;
+  $('#jump').replaceChildren(new Option('맨 위 (사이드바)', ''), ...[...frame.querySelectorAll('.pj')].map((p) => new Option(p.querySelector('h3').textContent, p.id)));
+  $('#edit').checked = false; textDirty = htmlDirty = false; person = tocNav = null;
   paint(); fit();
-  frame.getElementById($('#jump').value).scrollIntoView();
 });
 
 /* 저장 */
@@ -217,7 +260,7 @@ $('#save').onclick = async () => {
   const css = toCss(state);
   try {
     if (!window.showDirectoryPicker) {
-      download('project.css', css); if (textDirty) download(PAGE, await pageHtml());
+      download('project.css', css); if (textDirty || htmlDirty) download(PAGE, await pageHtml());
       say('이 브라우저는 폴더에 바로 저장할 수 없어 파일로 내려받았습니다. project.css는 resume/assets 폴더에, career-juice.html은 resume 폴더에 넣어 주세요.', true); return;
     }
     if (!dir) {
@@ -226,18 +269,18 @@ $('#save').onclick = async () => {
       try { await d.getFileHandle(PAGE); await d.getDirectoryHandle('assets'); } catch { say('이 폴더에는 career-juice.html이 없습니다. IdeaProjects 안의 resume 폴더를 골라 주세요.', true); return; }
       dir = d;
     }
-    const html = textDirty ? await pageHtml() : null;
+    const html = textDirty || htmlDirty ? await pageHtml() : null;
     await write(dir, CSS, css);
     if (html) await write(dir, PAGE, html);
-    saved = JSON.stringify(state); textDirty = false;
-    say(`저장했습니다. career-juice를 새로고침하면 보입니다.${html ? ' 고친 글도 함께 저장했습니다.' : ''}`);
+    const wrote = textDirty; saved = JSON.stringify(state); textDirty = htmlDirty = false;
+    say(`저장했습니다. career-juice를 새로고침하면 보입니다.${wrote ? ' 고친 글도 함께 저장했습니다.' : ''}`);
   } catch (e) {
     say(e.name === 'AbortError' ? '저장을 취소했습니다.' : `저장하지 못했습니다: ${e.message}`, e.name !== 'AbortError');
   }
 };
 $('#undo').onclick = () => { state = past.pop(); lastKey = ''; paint(); };
 $('#reset').onclick = () => set({ ...BASE });
-$('#jump').onchange = (e) => frame.getElementById(e.target.value).scrollIntoView({ behavior: 'smooth' });
+$('#jump').onchange = (e) => (frame.getElementById(e.target.value) || frame.body).scrollIntoView({ behavior: 'smooth' });
 $('#edit').onchange = (e) => setEdit(e.target.checked);
 for (const b of document.querySelectorAll('#view button')) b.onclick = () => { width = +b.dataset.w; for (const x of document.querySelectorAll('#view button')) x.setAttribute('aria-pressed', String(x === b)); fit(); };
 addEventListener('resize', fit);

@@ -25,6 +25,11 @@ body.j{font-size:15px;line-height:1.75;padding:0 28px 96px}
 .j .nav,.j .desk{max-width:min(1040px,calc(100vw - 400px))}
 .j .toc{right:calc(100% + 28px);width:148px;font-size:13.5px}
 .j .toc .in{margin-top:84px;top:36px}
+.j .toc.right{right:auto;left:calc(100% + 28px)}
+.j .toc:has(.in:empty){display:none}
+.j .toc [hidden]{display:none!important}
+.j .toc nav+.id{margin-top:30px}
+.j .toc ol ol{margin-top:9px;gap:9px;padding-left:10px;font-size:.92em}
 .j .toc p{margin-bottom:10px}
 .j .toc .id{display:block;margin:0 0 30px;padding:0;background:none}
 .j .toc .name{font-size:23px}
@@ -75,3 +80,11 @@ body.j{font-size:15px;line-height:1.75;padding:0 28px 96px}
 .j .three>div{grid-template-columns:3.2em 1fr;gap:18px}
 .j .skill .three{gap:8px;margin-top:10px}
 .j .solve:has(>.skill){gap:34px;margin-top:34px}
+/* 인쇄할 때 목차는 빼고 인적사항은 제목 아래에 남긴다 */
+@media print{
+  .j .toc{display:block;position:static;width:auto;margin:4mm 0 0}
+  .j .toc .in{position:static;margin:0}
+  .j .toc nav{display:none}
+  .j .toc .id{display:flex;margin:0}
+  .j .toc .ct{margin:0;text-align:right}
+}
