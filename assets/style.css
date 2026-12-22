@@ -197,19 +197,18 @@ h2::before{content:"* ";color:var(--ink)}
 .case+.case{margin-top:56px}
 @media print{.more{margin-top:2.5mm}.case+.case{margin-top:6mm}.meta dd+dt+dd{margin-top:.5mm}.meta dd::before{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 
-/* 목차: 왼쪽 여백에 세로로 두고, 스크롤해도 따라온다. 여백이 없는 좁은 화면에서는 종이 위쪽에 둔다 */
-.toc{position:absolute;top:0;bottom:0;right:calc(100% + 20px);width:min(200px,calc((100vw - 920px)/2 - 36px));font-size:13.5px;line-height:1.5;text-shadow:none}
-.toc .in{position:sticky;top:56px;padding-top:56px}
+/* 목차: 왼쪽 여백에서 인적사항 바로 아래 높이에 고정한다. 여백이 없는 좁은 화면에서는 인적사항 밑에 둔다 */
+.toc{position:absolute;top:0;bottom:0;right:calc(100% + 20px);width:min(180px,calc((100vw - 920px)/2 - 36px));font-size:13.5px;line-height:1.5;text-shadow:none}
+.toc .in{position:sticky;margin-top:218px;top:290px}
 .toc p{color:var(--mute);margin-bottom:12px}
 .toc ol{list-style:none;display:grid;gap:12px}
-.toc a{display:block;position:relative;padding-left:1.2em;text-decoration:none;color:#666}
-.toc a::before{content:"*";position:absolute;left:0}
+.toc a{display:block;text-decoration:none;color:#666}
 .toc a:hover{color:var(--ink);text-decoration:underline}
 .toc a[aria-current]{color:var(--ink);font-weight:700}
 @media (max-width:1239px){
-  .toc{position:static;width:auto;padding:0 2px 18px}
-  .toc .in{position:static;padding:0;display:flex;flex-wrap:wrap;gap:4px 24px}
-  .toc p{margin:0}.toc ol{display:flex;flex-wrap:wrap;gap:4px 24px}
+  .toc{position:static;width:auto;margin-top:22px}
+  .toc .in{position:static;margin:0;display:flex;flex-wrap:wrap;gap:6px 24px}
+  .toc p{margin:0}.toc ol{display:flex;flex-wrap:wrap;gap:6px 24px}
   .toc a[aria-current]{font-weight:400;color:#666}
 }
 @media print{.toc{display:none}}
@@ -219,7 +218,7 @@ h2::before{content:"* ";color:var(--ink)}
 .pull{font-size:18px}
 @media print{.result,.pull{font-size:10pt}}
 
-/* 대항목: 위쪽 굵은 선과 큰 제목 */
-h2{font-size:23px;font-weight:700;line-height:1.4;padding-top:16px;border-top:4px solid var(--ink)}
+/* 대항목: 굵은 글씨와 아래 가는 선 */
+h2{font-size:23px;font-weight:700;line-height:1.4;padding-bottom:10px;background:linear-gradient(var(--line),var(--line)) left bottom/100% 1px no-repeat}
 section{margin-top:84px}
-@media print{h2{font-size:12pt;padding-top:2mm;border-top-width:2pt}section{margin-top:9mm}}
+@media print{h2{font-size:12pt;padding-bottom:1.5mm}section{margin-top:9mm}}

@@ -1,4 +1,4 @@
-/* 형광펜: 기본은 밝은 노랑. 페이지를 열 때마다 desk.js가 6가지 색 중 하나로 바꾼다 */
+/* 형광펜: 기본은 밝은 노랑. desk.js가 켜지면 같은 높이의 띠를 직접 그린다 */
 ::selection{background:rgba(255,226,60,.5)}
 
 .desk{position:relative;max-width:920px;margin:0 auto}
