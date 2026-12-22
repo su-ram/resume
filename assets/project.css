@@ -1,5 +1,5 @@
 /* 프로젝트 컴포넌트 디자인. studio에서 저장하면 이 파일이 통째로 바뀐다 */
-/*studio:{"w":1040,"gapProj":80,"gapSkill":34,"rule":"off","order":["result","chart","skill"],"title":20,"titleW":"bold","date":"right","tag":"box","role":"on","result":16,"resultW":"normal","resultStyle":"plain","chart":"on","cols":"2","barH":13,"before":"light","skill":16.5,"mark":"none","label":"on","body":15,"lh":1.75,"gapRow":6,"idPos":"left","tocPos":"left","first":"id","sideW":148,"sideGap":28,"sideTop":84,"stick":"on","sideLine":"off","name":23,"job":"on","contact":"on","ct":12,"tocHead":"on","toc":13.5,"tocGap":12,"tocMark":"bold","tocSub":"off"}*/
+/*studio:{"w":1040,"gapProj":80,"gapSkill":34,"rule":"off","order":["result","chart","skill"],"title":20,"titleW":"bold","date":"right","tag":"box","role":"on","result":16,"resultW":"normal","resultStyle":"plain","chart":"on","cols":"2","barH":13,"before":"light","skill":16.5,"mark":"none","label":"on","body":15,"lh":1.75,"gapRow":6,"idPos":"left","tocPos":"left","first":"id","sideW":148,"sideGap":28,"sideTop":84,"stick":"on","sideLine":"off","name":23,"job":"on","contact":"on","ct":12,"tocHead":"on","toc":13.5,"tocGap":12,"tocMark":"bold","tocSub":"off","personDir":"col","personH":"l","personV":"t","tocDir":"col","tocH":"l","tocV":"t","docH":"c","headH":"l","ganttH":"l","titleH":"l","titleV":"m","metaDir":"row","metaH":"l","metaV":"m","resDir":"col","resH":"l","resV":"t","chartH":"l","chartV":"t","itemDir":"col","itemH":"l","itemV":"t","headW":230,"bodyDir":"row","bodyH":"l","bodyV":"t","listDir":"col","listH":"l","listV":"t"}*/
 body.j .nav,body.j .desk{max-width:1040px}
 @media screen and (min-width:1240px){body.j .nav,body.j .desk{max-width:min(1040px,calc(100vw - 400px))}}
 @media screen and (min-width:1240px){
@@ -16,8 +16,8 @@ body.j main .toc .name{font-size:23px}
 body.j main .toc nav{font-size:13.5px}
 @media screen{body.j main .pj.one{padding:44px 0 36px}}
 body.j main .pj.one>div{display:flex;flex-direction:column}
-body.j main .pj.one>div>.lead,body.j main .pj.one>div>.result{order:1}
-body.j main .pj.one>div>.result{margin-top:4px}
+body.j main .pj.one>div>.res{order:1}
+body.j main .pj.one .result{margin-top:4px}
 body.j main .pj.one>div>.cmp,body.j main .pj.one>div>.nums,body.j main .pj.one>div>.ref{order:2}
 body.j main .pj.one>div>.solve{order:3}
 body.j main .pj.one>header h3{font-size:20px;font-weight:bold}
@@ -30,3 +30,6 @@ body.j main .pj.one h4{font-size:16.5px;font-weight:700}
 body.j main .pj.one .three{gap:6px}
 body.j main .pj.one .three dd,body.j main .pj.one .dot li{font-size:15px;line-height:1.75}
 body.j main .pj.one .three dt{font-size:14px;line-height:1.875}
+@media (min-width:761px){
+body.j main .pj.one>header .meta dd:nth-of-type(2){top:5px}
+}

@@ -30,6 +30,7 @@ details>.f:last-child,details>.ord:last-child{margin-bottom:12px}
 .f input[type=range]{width:100%;accent-color:#1b1a18}
 .f output{text-align:right;font-size:13px;color:#5d5a52}
 .f .seg{flex-wrap:wrap;gap:4px}.f .seg button{padding:4px 9px;border:1px solid #bdb8ab;font-size:13px}
+.f:has(:disabled){opacity:.45}
 .ord{list-style:none;padding-bottom:4px}
 .ord li{display:flex;align-items:center;gap:6px;padding:5px 0}.ord span{flex:1}.ord button{padding:3px 10px}
 @media (max-width:900px){body{height:auto}.work{grid-template-columns:1fr}.stage{height:60vh}#panel{border-left:0;border-top:1px solid #cfcbc0}}
