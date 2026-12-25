@@ -18,17 +18,15 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="김수람 경력기술서">
 <meta property="og:description" content="Java·Spring 백엔드 소프트웨어 엔지니어 김수람. 문제 해결 능력, 데이터 정합성 설계, AI/AX 개발 자동화.">
-<meta property="og:url" content="https://mellifluous-valkyrie-7b6734.netlify.app/career">
-<meta property="og:image" content="https://mellifluous-valkyrie-7b6734.netlify.app/assets/og-career.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://su-ram.github.io/resume/career">
+<meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="assets/desk.css">
 <link rel="stylesheet" href="assets/juice.css">
+<link rel="stylesheet" href="assets/dandi.css">
 <link rel="stylesheet" href="assets/project.css">
 </head>
 <body class="c j">
-<nav class="nav" aria-label="문서"><a href='/'>이력서</a><a aria-current='page' href='/career'>경력기술서</a><a href='/about'>소개글</a><a class="dl" href="assets/career.pdf" download="김수람 경력기술서.pdf">PDF 다운로드</a></nav>
+<nav class="nav" aria-label="문서"><a href='index.html'>이력서</a><a aria-current='page' href='career.html'>경력기술서</a><a href='about.html'>소개글</a><a class="dl" href="assets/career.pdf" download="김수람 경력기술서.pdf">PDF 다운로드</a></nav>
 <div class="desk">
 <main class="sheet">
 <h1 class="doc-t" aria-label="경력기술서">경 력 기 술 서</h1>
@@ -43,7 +41,7 @@
       <a class="row ai" href="#agent"><span class="t"><span>반복 인터페이스 개발의 AI Agent 자동화</span></span><span class="track"><span class="bar" style="--s:90.0;--w:6.7"></span></span></a>
       <a class="row trade" href="#settle"><span class="t"><span>수출입 정산 검증 로직 개선과 리팩토링</span></span><span class="track"><span class="bar" style="--s:40.0;--w:40.0"></span></span></a>
       <a class="row finance" href="#sap"><span class="t"><span>재무·관리회계 시스템과 SAP 간 기준 데이터·정산 연동</span></span><span class="track"><span class="bar" style="--s:20.0;--w:40.0"></span></span></a>
-      <a class="row ai" href="#genai"><span class="t"><span>생성형 AI 업무 지원 서비스 프론트엔드 구축</span></span><span class="track"><span class="bar" style="--s:21.7;--w:11.7"></span></span></a>
+      <a class="row ai" href="#genai"><span class="t"><span>생성형 AI 업무 지원 서비스 프론트엔드 구축</span></span><span class="track"><span class="bar" style="--s:23.3;--w:10.0"></span></span></a>
       <a class="row web" href="#ads"><span class="t"><span>광고 플랫폼 웹 개발</span></span><span class="track"><span class="bar" style="--s:6.7;--w:15.0"></span></span></a>
     </nav>
 <section id="projects"><div><h2>프로젝트</h2>
@@ -76,9 +74,9 @@
 </article>
 <article class="pj one" id="settle"><header><h3>수출입 정산 검증 로직 개선과 리팩토링</h3><dl class="meta"><dt class="sr">과제</dt><dd>FILA 글로벌 ERP</dd><dt class="sr">기간</dt><dd>2024 – 2025</dd><dt class="sr">역할</dt><dd>수출입 매출·정산 단독 전담</dd><dt class="sr">기술</dt><dd>Java, Spring, MSSQL</dd></dl></header><div><div class="solve"><div class="skill"><h4>대용량 조인 쿼리 튜닝</h4><dl class="three"><div><dt>상황</dt><dd>22만 건 원본 테이블에 90만 건 물류 입고 테이블 등을 한 번에 조인해 조회에 7.6초 소요</dd></div><div><dt>행동</dt><dd>가장 큰 입고 데이터를 먼저 줄이도록 쿼리를 분리하고 인덱스 추가, DBA 진단에 따라 실행 계획 재생성 적용</dd></div><div class="fin"><dt>결과</dt><dd>조회 시간 90%, 읽은 블록 수 97% 감소 (<a href="#case1">과정 자세히 보기</a>)</dd></div></dl><dl class="cmp"><div><dt>정산 대상 조회 시간</dt><dd><span>이전</span><i style="--v:100">7.62초</i><span>이후</span><i class="now" style="--v:10">0.74초</i></dd></div><div><dt>읽은 블록 수(I/O)</dt><dd><span>이전</span><i style="--v:100">115.7만</i><span>이후</span><i class="now" style="--v:3">2.9만</i></dd></div></dl><p class="small ref">* 2025년 6월 튜닝 요청서의 전후 측정값</p></div><div class="skill"><h4>정산 검증 로직 개선과 리팩토링</h4><dl class="three"><div><dt>상황</dt><dd>입출고 마감 시 수출입·물류·정산 간 검증 로직의 빈틈으로 정산 오류 위험 존재</dd></div><div><dt>행동</dt><dd>마감 흐름을 직접 점검해 빈틈을 찾고, 중복된 정산 공통 로직을 리팩토링</dd></div><div class="fin"><dt>결과</dt><dd>이슈가 되기 전에 검증 로직을 개선하고 결합도를 낮춤</dd></div></dl></div></div></div>
 </article>
-<article class="pj one" id="sap"><header><h3>재무·관리회계 시스템과 SAP 간 기준 데이터·정산 연동</h3><dl class="meta"><dt class="sr">과제</dt><dd>CJ ENM 재무·관리회계 구축</dd><dt class="sr">기간</dt><dd>2023 – 2024</dd><dt class="sr">역할</dt><dd>영화 ERP 개발, 프로젝트 코드 정합성 전담</dd><dt class="sr">기술</dt><dd>Java, Spring Boot, Kubernetes</dd></dl></header><div><div class="solve"><div class="skill"><h4>기준 데이터 변경의 영향 분석</h4><dl class="three"><div><dt>상황</dt><dd>SAP 전환으로 프로젝트 코드 체계가 의미 없는 값으로 바뀌었으나, 단순 코드 변경으로만 공유됨</dd></div><div><dt>행동</dt><dd>매출·정산 프로세스 대부분에 영향을 준다는 점을 찾고, 원가 구분 값을 전표에 추가하는 대안 정리</dd></div><div class="fin"><dt>결과</dt><dd>드러나지 않던 정산 영향을 사전에 발견, 2024년 5월 오픈</dd></div></dl></div><div class="skill"><h4>스키마 변경 없는 코드 연동 설계</h4><dl class="three"><div><dt>상황</dt><dd>10자리인 기존 ID 컬럼에 신규 프로젝트 코드를 저장할 수 없음</dd></div><div><dt>행동</dt><dd>스키마를 바꾸지 않고 기존 콘텐츠 ID와의 매핑으로 우회하도록 설계</dd></div><div><dt>구현</dt><dd>영화 ERP에서 프로젝트를 만들면 EAI로 SAP에 코드 발급을 요청해 반영하는 연동 개발</dd></div><div class="fin"><dt>결과</dt><dd>기존 화면에서 신규 프로젝트 코드 조회 가능</dd></div></dl></div></div></div>
+<article class="pj one" id="sap"><header><h3>재무·관리회계 시스템과 SAP 간 기준 데이터·정산 연동</h3><dl class="meta"><dt class="sr">과제</dt><dd>CJ ENM 재무·관리회계 구축</dd><dt class="sr">기간</dt><dd>2023 – 2024</dd><dt class="sr">역할</dt><dd>영화 ERP 개발, 프로젝트 코드 정합성 전담</dd><dt class="sr">기술</dt><dd>Java, Spring Boot</dd></dl></header><div><div class="solve"><div class="skill"><h4>기준 데이터 변경의 영향 분석</h4><dl class="three"><div><dt>상황</dt><dd>SAP 전환으로 프로젝트 코드 체계가 의미 없는 값으로 바뀌었으나, 단순 코드 변경으로만 공유됨</dd></div><div><dt>행동</dt><dd>매출·정산 프로세스 대부분에 영향을 준다는 점을 찾고, 원가 구분 값을 전표에 추가하는 대안 정리</dd></div><div class="fin"><dt>결과</dt><dd>드러나지 않던 정산 영향을 사전에 발견, 2024년 5월 오픈</dd></div></dl></div><div class="skill"><h4>스키마 변경 없는 코드 연동 설계</h4><dl class="three"><div><dt>상황</dt><dd>10자리인 기존 ID 컬럼에 신규 프로젝트 코드를 저장할 수 없음</dd></div><div><dt>행동</dt><dd>스키마를 바꾸지 않고 기존 콘텐츠 ID와의 매핑으로 우회하도록 설계</dd></div><div><dt>구현</dt><dd>영화 ERP에서 프로젝트를 만들면 EAI로 SAP에 코드 발급을 요청해 반영하는 연동 개발</dd></div><div class="fin"><dt>결과</dt><dd>기존 화면에서 신규 프로젝트 코드 조회 가능</dd></div></dl></div></div></div>
 </article>
-<article class="pj one" id="genai"><header><h3>생성형 AI 업무 지원 서비스 프론트엔드 구축</h3><dl class="meta"><dt class="sr">과제</dt><dd>사내 생성형 AI 서비스</dd><dt class="sr">기간</dt><dd>2023.02 – 2023.08</dd><dt class="sr">역할</dt><dd>프론트엔드 전담</dd><dt class="sr">기술</dt><dd>Vue.js, ChatGPT API</dd></dl></header><div><div class="solve"><div class="skill"><h4>공통 컴포넌트와 프롬프트 템플릿 설계</h4><dl class="three"><div><dt>상황</dt><dd>사용자가 좋은 질문을 만들기 어려워 답변 품질에 편차가 있고, 업무마다 화면을 따로 만들면 개발 비용 증가</dd></div><div><dt>행동</dt><dd>업무별 옵션과 답변 스타일 선택을 공통 컴포넌트로 만들어 프롬프트 템플릿과 결합, API 호출과 상태관리 모듈화</dd></div><div class="fin"><dt>결과</dt><dd>문서작성, 요약·번역, 고객상담 등 6개 업무 화면을 같은 구조로 개발, 2023년 7월 본사 대상 정식 오픈</dd></div></dl></div></div></div>
+<article class="pj one" id="genai"><header><h3>생성형 AI 업무 지원 서비스 프론트엔드 구축</h3><dl class="meta"><dt class="sr">과제</dt><dd>사내 생성형 AI 서비스</dd><dt class="sr">기간</dt><dd>2023.03 – 2023.08</dd><dt class="sr">역할</dt><dd>프론트엔드 전담</dd><dt class="sr">기술</dt><dd>Vue.js, ChatGPT API</dd></dl></header><div><div class="solve"><div class="skill"><h4>공통 컴포넌트와 프롬프트 템플릿 설계</h4><dl class="three"><div><dt>상황</dt><dd>사용자가 좋은 질문을 만들기 어려워 답변 품질에 편차가 있고, 업무마다 화면을 따로 만들면 개발 비용 증가</dd></div><div><dt>행동</dt><dd>업무별 옵션과 답변 스타일 선택을 공통 컴포넌트로 만들어 프롬프트 템플릿과 결합, API 호출과 상태관리 모듈화</dd></div><div class="fin"><dt>결과</dt><dd>문서작성, 요약·번역, 고객상담 등 6개 업무 화면을 같은 구조로 개발, 2023년 7월 본사 대상 정식 오픈</dd></div></dl></div></div></div>
 </article>
 <article class="pj one" id="ads"><header><h3>광고 플랫폼 웹 개발</h3><dl class="meta"><dt class="sr">과제</dt><dd>CJ ENM 광고 플랫폼 구축</dd><dt class="sr">기간</dt><dd>2022.05 – 2023.01</dd><dt class="sr">역할</dt><dd>웹 화면 개발</dd><dt class="sr">기술</dt><dd>Vue.js</dd></dl></header><div><div class="solve"><div class="skill"><h4>집계 데이터 대시보드와 모바일 웹앱 개발</h4><dl class="three"><div><dt>행동</dt><dd>광고 클릭 수 등 집계 데이터 대시보드, 공지사항·Q&amp;A 게시판 개발</dd></div><div class="fin"><dt>결과</dt><dd>모바일 웹앱으로 전환</dd></div></dl></div></div></div>
 </article>
