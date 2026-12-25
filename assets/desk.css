@@ -1,0 +1,5 @@
+/* 형광펜: 기본은 밝은 노랑. desk.js가 켜지면 같은 높이의 띠를 직접 그린다 */
+::selection{background:rgba(255,226,60,.5)}
+
+.desk{position:relative;max-width:920px;margin:0 auto}
+@media print{.desk{max-width:none}}

@@ -1,0 +1,6 @@
+/* 부산단디고딕 (부산광역시, 공공누리 제1유형). 코드 블록만 고정폭 글꼴을 쓴다 */
+@font-face{font-family:"BusanDandiGothic";src:url(../fonts/busan-dandi/dandi-M.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"BusanDandiGothic";src:url(../fonts/busan-dandi/dandi-B.woff2) format("woff2");font-weight:700;font-display:swap}
+:root,body,body.j{--type:"BusanDandiGothic",sans-serif;--mono:"BusanDandiGothic",sans-serif}
+body,body *{text-shadow:none}
+pre,pre *,.j pre,code{font-family:"Nanum Gothic Coding",monospace!important}

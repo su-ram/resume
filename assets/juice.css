@@ -1,0 +1,125 @@
+/* 디자인 시안: 종이 없이 넓은 여백, 이력서와 같은 타자기 글꼴, 왼쪽 바깥 여백에 목차. 내용은 career.html과 같다 */
+:root{--ink:#1b1a18;--body:#3a3935;--mute:#77746c;--line:#dcd9d0;--accent:#1b1a18;--type:"Courier Prime","Nanum Gothic Coding",monospace;--mono:var(--type)}
+html{background:#f8f7f3}
+body.j{font-size:15px;line-height:1.75;padding:0 28px 96px}
+.j .nav{max-width:1110px;margin:0 auto;padding:22px 0;gap:6px 30px}
+.j .nav a{color:var(--mute)}.j .nav a:hover,.j .nav a[aria-current]{color:var(--ink);text-underline-offset:7px}
+.j .desk{max-width:1110px}
+.j .sheet{max-width:none;padding:84px 0 0;background:none;box-shadow:none}
+.j .doc-t{font-size:30px;letter-spacing:22px;margin-right:-22px}
+/* 간트차트 */
+.j .tl{margin-top:44px}
+.j .tl .row,.j .tl .axis{grid-template-columns:minmax(0,6fr) minmax(0,4fr);border-color:var(--line)}
+.j .tl .axis{color:var(--ink)}
+.j .years,.j .meta dd:nth-of-type(2){font-family:var(--mono)}
+.j .years{font-size:12.5px}
+.j .tl .t{padding:12px 0}
+.j .track{background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 20%)}
+.j .bar{height:14px;border-radius:0;background:var(--ink)}
+.j .tl .row:hover .bar{background:var(--accent)}
+/* 본문은 전체 폭 */
+.j section{margin-top:110px}
+.j h2{font-size:24px;font-weight:700;padding-bottom:16px}
+.j h2::before{content:"※";font-size:12px;font-weight:400;vertical-align:5px;margin-right:9px;color:var(--mute)}
+/* 인적사항과 목차: 본문 바깥 왼쪽 여백. 제목 높이에서 시작해 스크롤하면 화면 위에 붙는다 */
+.j .nav,.j .desk{max-width:min(1040px,calc(100vw - 400px))}
+.j .toc{right:calc(100% + 28px);width:148px;font-size:13.5px}
+.j .toc .in{margin-top:84px;top:36px}
+.j .toc.right{right:auto;left:calc(100% + 28px)}
+.j .toc:has(.in:empty){display:none}
+.j .toc [hidden]{display:none!important}
+.j .toc nav+.id{margin-top:30px}
+.j .toc ol ol{margin-top:9px;gap:9px;padding-left:10px;font-size:.92em}
+.j .toc p{margin-bottom:10px}
+.j .toc .id{display:block;margin:0 0 30px;padding:0;background:none}
+.j .toc .name{font-size:23px}
+.j .toc .role{margin-top:3px;font-size:13.5px;color:var(--mute)}
+.j .toc .ct{margin-top:12px;text-align:left;font-size:12px;line-height:1.8}
+.j .toc .ct a{display:inline;white-space:nowrap}
+.j .toc .who div{text-align:left}
+.j .toc a{color:var(--mute)}
+.j .toc a:hover,.j .toc a[aria-current]{color:var(--ink)}
+/* 프로젝트 */
+.j .pj.one{padding:44px 0 36px}
+.j .one>header h3{font-size:20px;}
+.j .meta{font-size:14px;margin-top:8px;align-items:center;gap:8px}
+.j .one .meta dd:nth-of-type(1),.j .one .meta dd:nth-of-type(4){margin:0;border:1px solid var(--line);padding:1px 9px;font-family:var(--mono);font-size:12.5px;line-height:1.65;color:var(--mute)}
+.j .one .meta dd:nth-of-type(4)::before{content:none}
+.j .one .meta dd:nth-of-type(2){font-size:13px}
+.j .result{border-left:2px solid var(--accent);padding-left:13px;font-size:17.5px;}
+.j .cmp i::before{border-color:#a9a59a;background:#e4e1d8}
+.j .cmp i.now::before{background:var(--ink);border-color:var(--ink)}
+.j .cmp i,.j .nums dd{font-family:var(--mono)}
+.j .nums dd{font-weight:700;font-size:20px}
+.j .skill h4{font-size:16.5px;}
+.j .solve h4::before,.j .block>h4::before{content:none}
+.j .solve h4,.j .block>h4{font-weight:700}
+.j .three dt{font-size:14px;line-height:1.88}
+.j .dot li::before{background:var(--ink)}
+.j .pull{font-size:19px;}
+.j .no{color:var(--accent);font-weight:700}
+.j .ex{margin-top:16px}
+.j .lead{margin-top:16px;color:var(--mute)}
+.j .again{margin:20px 0 0;font-weight:700;color:var(--ink)}
+/* 방안 비교 표: 고른 방안만 진하게, 왼쪽에 표시 */
+.j .vs{width:100%;margin-top:10px;border-collapse:collapse;font-size:15px;line-height:1.7}
+.j .vs th,.j .vs td{padding:8px 0;text-align:left;vertical-align:top;font-weight:400;border-bottom:1px solid var(--line)}
+.j .vs tr:first-child>*{border-top:1px solid var(--line)}
+.j .vs tbody th{width:36%;padding-right:20px}
+.j .vs .pick>*{color:var(--ink);font-weight:700}
+.j .vs .pick th::before{content:"✓ "}
+.j .vs thead{display:table-header-group}
+.j .skill .three>div:last-child:not(.fin) dd{color:var(--body)}
+.j pre{font-family:var(--mono);background:#efede6}
+@media (max-width:1239px){
+  .j .nav,.j .desk{max-width:1040px}
+  .j section{margin-top:84px}
+  .j .toc{width:auto;margin-top:18px}
+  .j .toc{margin-top:36px}
+  .j .toc .in{margin:0;display:block}
+  .j .toc .id{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:18px}
+  .j .toc .ct{margin:0;text-align:right;font-size:13px}
+  .j .toc nav{display:flex;flex-wrap:wrap;gap:6px 24px}.j .toc p{margin:0}
+}
+@media (max-width:760px){
+  .j .toc .id{display:block}.j .toc .ct{margin-top:8px;text-align:left}
+  body.j{padding:0 20px 72px}
+  .j .sheet{padding-top:48px}
+  .j .doc-t{font-size:22px;letter-spacing:14px;margin-right:-14px}
+  .j .tl .row,.j .tl .axis{grid-template-columns:1fr}
+  .j .one .meta dd:nth-of-type(1),.j .one .meta dd:nth-of-type(4){width:auto}
+}
+.j .three>div{grid-template-columns:3.2em 1fr;gap:18px}
+.j .skill .three{gap:8px;margin-top:10px}
+.j .solve:has(>.skill){gap:34px;margin-top:34px}
+/* 인쇄할 때 목차는 빼고 인적사항은 제목 아래에 남긴다 */
+@media print{
+  .j .toc{display:block;position:static;width:auto;margin:4mm 0 0}
+  .j .toc .in{position:static;margin:0}
+  .j .toc nav{display:none}
+  .j .toc .id{display:flex;margin:0}
+  .j .toc .ct{margin:0;text-align:right}
+}
+
+/* PDF: 종이 바탕은 희게, 상자는 쪽 사이에서 잘리지 않게 */
+@media print{
+  html,body.j,.j .desk,.j main.sheet{background:none!important;box-shadow:none!important}
+  .j main.sheet{padding:0!important;max-width:none!important}
+  body.j main .pj.one{break-inside:auto}
+  .j .pj.one>header,.j .skill>h4,.j h2,.j .lead,.j .cap{break-after:avoid!important}
+  .j .pj.one>header,.j .dia,.j .ex,.j .cmp,.j .nums,.j .vs,.j .three>div{break-inside:avoid!important}
+  .j .skill,.j .solve,.j .solve>div,.j .three{break-inside:auto!important}
+  .j .three,.j .skill:not(:has(.dia,.ex,.vs,.cmp,.nums)){break-inside:avoid!important}
+  .j .dia{border:0!important}
+  /* 구분선은 제목과 함께 다음 쪽으로 넘어가게 */
+  body.j main .pj.one{border-top:0!important;padding-top:0!important}
+  body.j main .pj.one+.pj.one>header{border-top:1px solid #d5d2c8;padding-top:26px;margin-top:20px}
+  body.j main .pj.one+.pj.one>header .meta dd:nth-of-type(2){top:30px!important}
+  body.j main #case1>header{margin-top:22px}
+  body.j main #projects,body.j main #challenge{margin-top:34px!important}
+  body.j main #erp .dia{padding:16px 20px 12px!important}
+  body.j main #erp .dia svg{width:auto!important;max-width:100%!important;height:560px!important;display:block;margin:0 auto}
+  /* 쪽 폭에 맞춰 줄어도 읽히는 크기 */
+  .j .ex pre{font-size:10.4pt!important;line-height:1.5!important}
+  .j .ex .cap,.j .cap,.j .cmp dt,.j .cmp dd,.j .nums dt,.j .ref,.j .meta dd,.j .toc .role,.j .toc .ct{font-size:10.6pt!important}
+}
